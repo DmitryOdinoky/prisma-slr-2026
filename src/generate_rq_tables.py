@@ -83,20 +83,28 @@ comparative = [p["dedup_id"] for p in extr
                if len(p.get("methods", [])) >= 5 and proto.get(p["dedup_id"], {}).get("r2")]
 pool = forced + [d for d in sorted(comparative, key=lambda d: -int(by_id[d].get("year") or 0))
                  if d not in forced]
+def fmt_r2(v):
+    try:
+        return f"{float(v):.3f}"
+    except (TypeError, ValueError):
+        return "--"
+
+
 rows41 = []
 for d in pool[:14]:
     k = keymap.get(d, "")
     rows41.append(" & ".join([
         study(d), vessel(d), source(d), esc(BEST.get(k, "n/s")),
-        str(proto.get(d, {}).get("r2") or "--"),
+        fmt_r2(proto.get(d, {}).get("r2")),
         PROTO_LBL.get(proto.get(d, {}).get("protocol", ""), "n/s")]) + r" \\")
 
 t41 = r"""\begin{table*}[t]
 \centering
 \caption{Representative comparative studies (RQ1). Vessel type, data source and
-reported $R^2$ from the extraction data (Supplementary Table~S1); best method
-stated only where the study itself reports a winner (n/s: not stated here);
-blanks (--) where the extraction contains no value.}
+reported $R^2$ from the extraction data (Supplementary Table~S1), rounded to
+three decimal places; best method stated only where the study itself reports a
+winner (n/s: not stated here); blanks (--) where the extraction contains no
+value.}
 \label{tab:rq1}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -164,21 +172,21 @@ for k, cat, eff in FE:
         continue
     rows44.append(f"{study(d)} & {cat} & {eff} \\\\")
 
-t44 = r"""\begin{table}[t]
+t44 = r"""\begin{table*}[t]
 \centering
 \caption{Feature-engineering evidence (RQ3): studies quantifying the effect of
 a feature category on reported accuracy, as asserted in the text of each study.}
 \label{tab:rq3fe}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
 \toprule
 \textbf{Study} & \textbf{Feature category} & \textbf{Reported effect} \\
 \midrule
 """ + "\n".join(rows44) + r"""
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\end{table*}
 """
 
 # ── RQ4/4.5: online-adaptation studies (cluster T4) ────────────────────────
@@ -194,26 +202,25 @@ for d in sorted(t4, key=lambda d: -int(by_id[d].get("year") or 0)):
     fam = next((n for n, rx in FAM if re.search(rx, t, re.I)), "--")
     c = CAD.search(t)
     cad = c.group(1).lower() if c else "--"
-    g = re.search(r"R\s*[\^]?\s*[2²][^0-9]{0,20}(?:improv|increase|gain)[^0-9]{0,15}(0\.\d+)", t, re.I)
-    gain = g.group(1) if g else "--"
-    rows45.append(f"{study(d)} & {fam} & {cad} & {gain} \\\\")
+    rows45.append(f"{study(d)} & {fam} & {cad} \\\\")
 
-t45 = r"""\begin{table}[t]
+t45 = r"""\begin{table*}[t]
 \centering
 \caption{Online-adaptation studies (RQ4, cluster T4). Adaptation family and
 update cadence are regex evidence from each paper's full text; -- indicates no
-extractable value.}
+extractable value. No study in the cluster reports a quantified accuracy gain
+in extractable form.}
 \label{tab:rq4online}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Study} & \textbf{Adaptation family} & \textbf{Cadence} & \textbf{$R^2$ gain} \\
+\textbf{Study} & \textbf{Adaptation family} & \textbf{Update cadence} \\
 \midrule
 """ + "\n".join(rows45) + r"""
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 """
 
 out = REPO / "workspace/deliverables"
