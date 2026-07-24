@@ -44,7 +44,8 @@ bars[-1].set_color(HATCH_GRAY); bars[-1].set_hatch("//"); bars[-1].set_edgecolor
 for x, v in zip(xs, vals):
     ax.text(x, v + 1.2, str(v), ha="center", va="bottom", fontsize=7.5, color=INK)
 ax.set_xticks(xs)
-ax.set_xticklabels([str(y) if y != 2026 else "2026*" for y in xs], fontsize=8)
+ax.set_xticklabels([str(y) if y != 2026 else "2026*" for y in xs], fontsize=8,
+                   rotation=30, ha="right")
 ax.set_ylabel("Included studies", fontsize=8.5)
 ax.set_ylim(0, max(vals) * 1.18)
 ax.spines[["top", "right"]].set_visible(False)
