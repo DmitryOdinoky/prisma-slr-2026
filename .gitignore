@@ -70,3 +70,6 @@ src/experiments
 
 # ── Local API keys (never commit) ──
 .env.local
+
+# Springer submission package (contains Springer class files; not for public redistribution)
+submission_package/
