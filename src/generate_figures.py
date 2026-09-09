@@ -4,7 +4,7 @@ Generate the manuscript figures (vector PDF, grayscale-safe) from the corpus
 metadata and extraction data.
 
 Figure 2  publications per year 2015-2026 (2026 marked as first half-year);
-          bars are programmatically verified to sum to 265.
+          bars are programmatically verified to sum to 263.
 Figure 3  method-family prevalence (categories overlap: a study may use
           several families; noted in the caption).
 
@@ -34,7 +34,7 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9,
 # ── Figure 2: publications per year ────────────────────────────────────────
 corpus = list(csv.DictReader(open(REPO / "data/final_corpus_updated.csv", encoding="utf-8")))
 years = Counter(int(r["year"]) for r in corpus if r.get("year"))
-assert sum(years.values()) == 265, f"year counts sum to {sum(years.values())}, not 265"
+assert sum(years.values()) == 263, f"year counts sum to {sum(years.values())}, not 263"
 xs = list(range(2015, 2027))
 vals = [years.get(y, 0) for y in xs]
 
@@ -52,7 +52,7 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.tick_params(length=0)
 fig.tight_layout()
 fig.savefig(OUT / "fig_pubs_per_year.pdf")
-print(f"fig_pubs_per_year.pdf: sum={sum(vals)} (verified 265)")
+print(f"fig_pubs_per_year.pdf: sum={sum(vals)} (verified 263)")
 
 # ── Figure 3: method-family prevalence ─────────────────────────────────────
 extr = []
@@ -69,8 +69,8 @@ fams = [
     ("Transformers", lambda m: "transformer" in m),
 ]
 counts = [(n, sum(1 for p in extr if f(p.get("methods", [])))) for n, f in fams]
-expected = {"Gradient boosting": 128, "MLP/ANN": 178, "Random forest": 137,
-            "SVM/SVR": 129, "LSTM": 111, "Transformers": 55}
+expected = {"Gradient boosting": 126, "MLP/ANN": 177, "Random forest": 135,
+            "SVM/SVR": 127, "LSTM": 110, "Transformers": 55}
 for n, c in counts:
     assert c == expected[n], f"{n}: computed {c} != manuscript {expected[n]}"
 counts.sort(key=lambda x: x[1])
@@ -82,7 +82,7 @@ for y, (n, c) in zip(ys, counts):
     ax.text(c + 3, y, str(c), va="center", fontsize=7.5, color=INK)
 ax.set_yticks(ys)
 ax.set_yticklabels([n for n, _ in counts], fontsize=8.5)
-ax.set_xlabel("Studies employing the family (of 265; families overlap)", fontsize=8.5)
+ax.set_xlabel("Studies employing the family (of 263; families overlap)", fontsize=8.5)
 ax.set_xlim(0, max(c for _, c in counts) * 1.14)
 ax.spines[["top", "right"]].set_visible(False)
 ax.tick_params(length=0)

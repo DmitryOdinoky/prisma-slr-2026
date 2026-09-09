@@ -15,11 +15,11 @@ After title screening                                 400          240
 After abstract screening                              217           71
   INCLUDE                                             136           52
   UNCERTAIN                                            81           19
-Full text retrieved (final corpus)                    195           70
-Excluded at full-text assessment                        9           11
+Full text retrieved (final corpus)                    195           68
+Excluded at full-text assessment                        9           13
 Not retrievable                                        13            4
 ------------------------------------------------------------------------
-COMBINED CORPUS                                                    265
+COMBINED CORPUS                                                    263
 
 Year distribution of combined corpus:
   2015: 1
@@ -33,8 +33,9 @@ Year distribution of combined corpus:
   2023: 32
   2024: 27
   2025: 62
-  2026: 59
+  2026: 57
 
-Note (2026-09-09): 7 records reclassified EXCLUDE at full-text reassessment
-(out of scope n=4 incl. 1 review-without-results; whole-proceedings records n=3);
+Note (2026-09-09): 9 records reclassified EXCLUDE at full-text reassessment
+(out of scope n=4 incl. 1 review-without-results; whole-proceedings records n=3;
+duplicate arXiv preprint of an included study n=1; grey-literature thesis per E4 n=1);
 see fulltext_reassessment_2026-09.csv for per-record rationale.

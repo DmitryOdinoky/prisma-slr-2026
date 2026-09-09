@@ -6,3 +6,5 @@ REC-478,2022,EXCLUDE-FT,Review without original results: general spatiotemporal 
 REC-591,2024,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"15th International Conference on Vibration Problems, ICoVP 2023"
 REC-592,2020,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"33rd Canadian Conference on Artificial Intelligence, Canadian AI 2020"
 UREC-355,2026,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"5th International Conference on Computing and Communication Networks, ICCCN 2025"
+UREC-040,2026,EXCLUDE-FT,Duplicate: arXiv preprint of the AAAI 2026 paper already included as UREC-039 (identical title and authors),Realistic Curriculum Reinforcement Learning for Autonomous and Sustainable Marine Vessel Navigation
+UREC-174,2026,EXCLUDE-FT,Grey literature (E4): licentiate thesis; eligibility requires peer-reviewed publication (SSRN precedent applied),Ship Surrogate Modelling and Voyage Optimisation for Short-Sea Shipping Fuel Efficiency

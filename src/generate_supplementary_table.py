@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate Supplementary Table S1: per-study characteristics for all 265 included
+Generate Supplementary Table S1: per-study characteristics for all 263 included
 studies, entirely from the extraction data and protocol classification. Fields
 that the extraction does not contain are left blank, never guessed.
 
@@ -48,4 +48,4 @@ with open(out, "w", newline="", encoding="utf-8") as f:
     w.writerows(rows)
 blanks = sum(1 for r in rows for v in r.values() if not v)
 print(f"S1: {len(rows)} rows -> {out.name} (blank cells: {blanks}, left blank by design)")
-assert len(rows) == 265
+assert len(rows) == 263

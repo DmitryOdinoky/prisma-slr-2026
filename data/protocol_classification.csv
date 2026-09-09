@@ -203,7 +203,6 @@ UREC-031,2026,random_kfold,
 UREC-033,2026,unclear,
 UREC-035,2026,unclear,0.997
 UREC-039,2026,unclear,
-UREC-040,2026,unclear,
 UREC-046,2026,unclear,0.96
 UREC-058,2026,temporal_holdout,0.9544
 UREC-066,2026,unclear,0.74
@@ -220,7 +219,6 @@ UREC-136,2026,random_kfold,
 UREC-140,2026,random_kfold,
 UREC-165,2026,blocked_cv,0.9981
 UREC-172,2026,unclear,0.998
-UREC-174,2026,random_kfold,
 UREC-180,2026,temporal_holdout,0.966
 UREC-194,2026,unclear,
 UREC-197,2026,temporal_holdout,

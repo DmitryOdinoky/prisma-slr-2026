@@ -64,7 +64,8 @@ src/helpers/                    PDF retrieval aids
   fetch_oa_pdfs.py              Auto-fetch open-access PDFs
   build_manual_fetch_list.py    Publisher-grouped click-list for the manual browser pass
 
-data/                           Supplementary data (tracked, for reproducibility)
+data/                           Supplementary data (tracked, for reproducibility;
+                                abstracts omitted per source-API terms -- see License)
   search_log.csv                20 queries across 5 databases
   records_raw.csv               913 raw records
   records_deduplicated.csv      593 unique records after DOI + fuzzy dedup
@@ -229,4 +230,13 @@ Conducted at SIA ShipProjects in conjunction with doctoral studies at Riga Techn
 
 ## License
 
-MIT
+- **Code** (`src/`): MIT (see `LICENSE`).
+- **Screening decisions, audit trails, and derived data** (`data/`: screen verdicts,
+  reconsideration and full-text assessment records, protocol classifications, flow
+  counts): CC BY 4.0 — cite the paper when reusing.
+- **Bibliographic records** (titles, authors, venues, DOIs) are facts drawn from
+  Semantic Scholar, OpenAlex, arXiv, Scopus, and IEEE Xplore and remain subject to
+  the terms of those sources. **Abstracts are not redistributed** in this repository,
+  in line with the source APIs' terms of use (Elsevier/Scopus and IEEE prohibit it);
+  every record carries a DOI, and the pipeline re-fetches abstracts through your own
+  API keys (`src/prisma_pipeline.py`), so the screening runs are fully reproducible.
