@@ -1,0 +1,8 @@
+dedup_id,year,decision,reason,title
+REC-437,2023,EXCLUDE-FT,Out of scope: algorithmic fairness in AI for medicine and healthcare; no maritime or vessel content,Algorithmic fairness in artificial intelligence for medicine and healthcare
+REC-091,2023,EXCLUDE-FT,Out of scope: predictive failure analysis of industrial pressure vessels; keyword 'vessel' false match,AI-POWERED PREDICTIVE FAILURE ANALYSIS IN PRESSURE VESSELS USING REAL-TIME SENSOR FUSION : ENHANCING INDUSTRIAL SAFETY AND INFRASTRUCTURE RELIABILITY
+UREC-124,2026,EXCLUDE-FT,Out of scope: breakdown detection in mining vehicles; no maritime content,"The Relationship Between Breakdowns and Production, and the Detection of Breakdown Units in Mining Vehicles Using Machine Learning"
+REC-478,2022,EXCLUDE-FT,Review without original results: general spatiotemporal data-mining survey; not a maritime primary study,Spatiotemporal data mining: a survey on challenges and open problems
+REC-591,2024,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"15th International Conference on Vibration Problems, ICoVP 2023"
+REC-592,2020,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"33rd Canadian Conference on Artificial Intelligence, Canadian AI 2020"
+UREC-355,2026,EXCLUDE-FT,Not a primary study: whole-proceedings record indexed as a single item,"5th International Conference on Computing and Communication Networks, ICCCN 2025"

@@ -196,7 +196,10 @@ FAM = [("sliding-window retraining", r"sliding[- ]window"),
        ("drift detection", r"concept drift|drift detect")]
 CAD = re.compile(r"(daily|weekly|monthly|every voyage|per voyage|each voyage|hourly)", re.I)
 rows45 = []
-t4 = [p["dedup_id"] for p in extr if p.get("cluster") == "T4"]
+# Manual reviewer override: REC-478 (Hamdi 2022) is a spatiotemporal data-mining
+# survey whose regex hits are survey text, not an online-adaptation study.
+T4_EXCLUDE = {"REC-478"}
+t4 = [p["dedup_id"] for p in extr if p.get("cluster") == "T4" and p["dedup_id"] not in T4_EXCLUDE]
 for d in sorted(t4, key=lambda d: -int(by_id[d].get("year") or 0)):
     t = text_of(d)
     fam = next((n for n, rx in FAM if re.search(rx, t, re.I)), "--")
