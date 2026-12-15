@@ -113,7 +113,7 @@ def fetch_abstract(doi):
         return ""
     try:
         r = requests.get(CROSSREF + doi, timeout=15,
-                         headers={"User-Agent": "PRISMA-SLR/1.0 (mailto:dmitry.odinoky@gmail.com)"})
+                         headers={"User-Agent": "PRISMA-SLR/1.0"})
         if r.status_code != 200:
             return ""
         msg = r.json().get("message", {})

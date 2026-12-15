@@ -36,6 +36,7 @@ YEAR_MAX = int(os.environ.get("PRISMA_YEAR_MAX", "2025"))
 SS_API_KEY     = os.environ.get("SS_API_KEY", "")
 SCOPUS_API_KEY = os.environ.get("SCOPUS_API_KEY", "")
 IEEE_API_KEY   = os.environ.get("IEEE_API_KEY", "")
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 
 if not all([SCOPUS_API_KEY, IEEE_API_KEY]):
     print("WARNING: Scopus/IEEE keys not set. Export SCOPUS_API_KEY, IEEE_API_KEY.")
@@ -277,22 +278,29 @@ def search_semantic_scholar():
         notes = f"API key; {len(subs)} sub-queries"
         for sq in subs:
             try:
-                params = {
-                    "query": sq, "fields": "title,authors,year,venue,externalIds,abstract",
-                    "limit": 100, "publicationDateOrYear": f"{YEAR_MIN}:{YEAR_MAX}",
-                }
-                # Public tier is aggressively rate-limited; back off and retry.
-                for attempt in range(6):
-                    resp = requests.get(base, params=params, headers=headers, timeout=30)
-                    if resp.status_code != 429:
+                papers, offset = [], 0
+                while offset < 1000:
+                    params = {
+                        "query": sq, "fields": "title,authors,year,venue,externalIds,abstract",
+                        "limit": 100, "offset": offset,
+                        "publicationDateOrYear": f"{YEAR_MIN}:{YEAR_MAX}",
+                    }
+                    # Public tier is aggressively rate-limited; back off and retry.
+                    for attempt in range(6):
+                        resp = requests.get(base, params=params, headers=headers, timeout=30)
+                        if resp.status_code != 429:
+                            break
+                        time.sleep(2 ** attempt)
+                    time.sleep(3 if not headers else 1.3)
+                    resp.raise_for_status()
+                    data = resp.json()
+                    if offset == 0:
+                        total_hits += data.get("total", 0)
+                    papers.extend(data.get("data", []))
+                    if "next" not in data:
                         break
-                    time.sleep(2 ** attempt)
-                if not headers:
-                    time.sleep(3)
-                resp.raise_for_status()
-                data = resp.json()
-                total_hits += data.get("total", 0)
-                for p in data.get("data", []):
+                    offset = data["next"]
+                for p in papers:
                     tk = (p.get("title") or "").strip().lower()
                     if tk in seen: continue
                     seen.add(tk)
@@ -329,6 +337,82 @@ def reconstruct_abstract(inv):
     return " ".join(w for _, w in pos)
 
 
+OPENALEX_SELECT = ("id,doi,title,publication_year,authorships,primary_location,"
+                   "abstract_inverted_index")
+
+
+def openalex_page(sid, cursor="*", page=None):
+    """One page (200 works) of an OpenAlex search; returns (works, next_cursor, total).
+
+    The search returns far more than one page, so the full result set has to be
+    walked page by page: a single request silently truncates it. OpenAlex serves
+    numbered pages (page=N) without a key up to the 10,000th result; cursor paging,
+    which has no ceiling, needs OPENALEX_API_KEY (free; also raises the daily
+    request allowance).
+    """
+    params = {"search": STRINGS[sid], "filter": f"publication_year:{YEAR_MIN}-{YEAR_MAX}",
+              "per-page": 200, "select": OPENALEX_SELECT}
+    if page is not None:
+        params["page"] = page
+    else:
+        params["cursor"] = cursor
+    if OPENALEX_API_KEY:
+        params["api_key"] = OPENALEX_API_KEY
+    for attempt in range(5):
+        resp = requests.get("https://api.openalex.org/works", params=params, timeout=90)
+        if resp.status_code < 500:
+            break
+        time.sleep(5 * (attempt + 1))
+    resp.raise_for_status()
+    data = resp.json()
+    meta = data.get("meta", {})
+    return data.get("results", []), meta.get("next_cursor"), meta.get("count", 0)
+
+
+def openalex_record(w, sid):
+    auths = ", ".join([(a.get("author") or {}).get("display_name") or "" for a in w.get("authorships") or []])
+    loc = w.get("primary_location") or {}
+    src = loc.get("source") or {}
+    doi = (w.get("doi") or "").replace("https://doi.org/", "")
+    return {
+        "record_id": next_id(), "title": w.get("title") or "",
+        "authors": auths, "year": w.get("publication_year", ""),
+        "venue": src.get("display_name") or "", "doi": doi,
+        "url": w.get("doi") or w.get("id", ""),
+        "abstract": reconstruct_abstract(w.get("abstract_inverted_index")),
+        "source_database": "OpenAlex", "string_id": sid,
+    }
+
+
+def openalex_iter(sid, on_count=None):
+    if OPENALEX_API_KEY:
+        cursor = "*"
+        while cursor:
+            works, cursor, total = openalex_page(sid, cursor)
+            if on_count:
+                on_count(total)
+            if not works:
+                break
+            yield from works
+            time.sleep(0.2)
+        return
+    page, got = 1, 0
+    while True:
+        works, _, total = openalex_page(sid, page=page)
+        if on_count:
+            on_count(total)
+        if total > 10000:
+            raise RuntimeError(f"OpenAlex string {sid}: {total} hits exceed the 10,000 "
+                               "reachable without a key — set OPENALEX_API_KEY")
+        got += len(works)
+        if not works or got >= total:
+            yield from works
+            break
+        yield from works
+        page += 1
+        time.sleep(0.2)
+
+
 def search_openalex():
     print("\n=== OpenAlex ===")
     base = "https://api.openalex.org/works"
@@ -338,26 +422,11 @@ def search_openalex():
         records = []
         raw_hits = 0
         notes = ""
+        hits = []
         try:
-            resp = requests.get(base, params={
-                "search": STRINGS[sid], "filter": f"publication_year:{YEAR_MIN}-{YEAR_MAX}", "per-page": 100,
-            }, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
-            raw_hits = data.get("meta", {}).get("count", 0)
-            for w in data.get("results", []):
-                auths = ", ".join([a.get("author", {}).get("display_name", "") for a in w.get("authorships", [])])
-                loc = w.get("primary_location") or {}
-                src = loc.get("source") or {}
-                doi = (w.get("doi") or "").replace("https://doi.org/", "")
-                records.append({
-                    "record_id": next_id(), "title": w.get("title", ""),
-                    "authors": auths, "year": w.get("publication_year", ""),
-                    "venue": src.get("display_name", ""), "doi": doi,
-                    "url": w.get("doi") or w.get("id", ""),
-                    "abstract": reconstruct_abstract(w.get("abstract_inverted_index")),
-                    "source_database": "OpenAlex", "string_id": sid,
-                })
+            for w in openalex_iter(sid, on_count=lambda n: hits.append(n)):
+                records.append(openalex_record(w, sid))
+            raw_hits = hits[0] if hits else 0
         except Exception as e:
             notes = f"Error: {e}"
             errors.append(f"OA {sid}: {e}")
@@ -386,26 +455,35 @@ def search_arxiv():
         raw_hits = 0
         notes = ""
         try:
-            # arXiv rate limits aggressively — retry with backoff
-            resp = None
-            for attempt in range(3):
-                resp = requests.get("http://export.arxiv.org/api/query", params={
-                    "search_query": query, "max_results": 100, "sortBy": "relevance",
-                }, timeout=60)
-                if resp.status_code == 429:
-                    wait = 30 * (attempt + 1)
-                    print(f"429, waiting {wait}s...", end=" ", flush=True)
-                    time.sleep(wait)
-                    continue
-                break
-            if resp is None or resp.status_code == 429:
-                raise Exception("arXiv rate limited after 3 attempts")
-            resp.raise_for_status()
             ns = {"a": "http://www.w3.org/2005/Atom", "o": "http://a9.com/-/spec/opensearch/1.1/"}
-            root = ET.fromstring(resp.content)
-            el = root.find("o:totalResults", ns)
-            raw_hits = int(el.text) if el is not None else 0
-            for entry in root.findall("a:entry", ns):
+            entries, start = [], 0
+            while True:
+                # arXiv rate limits aggressively — retry with backoff
+                resp = None
+                for attempt in range(3):
+                    resp = requests.get("http://export.arxiv.org/api/query", params={
+                        "search_query": query, "start": start, "max_results": 100,
+                        "sortBy": "relevance",
+                    }, timeout=60)
+                    if resp.status_code == 429:
+                        wait = 30 * (attempt + 1)
+                        print(f"429, waiting {wait}s...", end=" ", flush=True)
+                        time.sleep(wait)
+                        continue
+                    break
+                if resp is None or resp.status_code == 429:
+                    raise Exception("arXiv rate limited after 3 attempts")
+                resp.raise_for_status()
+                root = ET.fromstring(resp.content)
+                el = root.find("o:totalResults", ns)
+                raw_hits = int(el.text) if el is not None else 0
+                page = root.findall("a:entry", ns)
+                entries.extend(page)
+                start += 100
+                if not page or start >= raw_hits:
+                    break
+                time.sleep(3)
+            for entry in entries:
                 title = (entry.find("a:title", ns).text or "").strip().replace("\n", " ")
                 authors = ", ".join([a.text for a in entry.findall("a:author/a:name", ns) if a.text])
                 pub = entry.find("a:published", ns).text or ""
@@ -442,7 +520,8 @@ def search_scopus():
         notes = ""
         try:
             all_entries = []
-            for start in range(0, 100, 25):
+            start = 0
+            while True:
                 resp = requests.get(base, headers=headers, params={
                     "query": SCOPUS_QUERIES[sid], "count": 25, "start": start,
                     "sort": "relevancy",
@@ -454,7 +533,8 @@ def search_scopus():
                 entries = sr.get("entry", [])
                 if not entries or (len(entries) == 1 and "error" in entries[0]): break
                 all_entries.extend(entries)
-                if len(all_entries) >= min(raw_hits, 100): break
+                start += 25
+                if start >= raw_hits: break
                 time.sleep(0.5)
             for e in all_entries:
                 if "error" in e: continue
@@ -490,18 +570,32 @@ def search_ieee():
         raw_hits = 0
         notes = ""
         try:
-            resp = requests.get("https://ieeexploreapi.ieee.org/api/v1/search/articles", params={
-                "apikey": IEEE_API_KEY, "querytext": STRINGS[sid],
-                "max_records": 100, "start_year": YEAR_MIN, "end_year": YEAR_MAX,
-            }, timeout=30)
+            articles, start, resp = [], 1, None
+            while True:
+                for attempt in range(4):
+                    resp = requests.get("https://ieeexploreapi.ieee.org/api/v1/search/articles", params={
+                        "apikey": IEEE_API_KEY, "querytext": STRINGS[sid],
+                        "max_records": 200, "start_record": start,
+                        "start_year": YEAR_MIN, "end_year": YEAR_MAX,
+                    }, timeout=30)
+                    if resp.status_code < 500:
+                        break
+                    time.sleep(10 * (attempt + 1))
+                if resp.status_code == 403:
+                    break
+                resp.raise_for_status()
+                data = resp.json()
+                raw_hits = data.get("total_records", 0)
+                articles.extend(data.get("articles", []))
+                start += 200
+                if start > raw_hits or not data.get("articles"):
+                    break
+                time.sleep(1)
             if resp.status_code == 403:
                 notes = "403 — key not activated"
                 print("403")
             else:
-                resp.raise_for_status()
-                data = resp.json()
-                raw_hits = data.get("total_records", 0)
-                for a in data.get("articles", []):
+                for a in articles:
                     al = a.get("authors", {}).get("authors", [])
                     records.append({
                         "record_id": next_id(), "title": a.get("title", ""),
@@ -605,7 +699,7 @@ def write_excel(deduped, screened, excel_template=None):
         ws.cell(row=row, column=3, value=entry["database"])
         ws.cell(row=row, column=4, value=entry["string_id"])
         ws.cell(row=row, column=5, value=entry["string_label"])
-        ws.cell(row=row, column=6, value="2015-2025")
+        ws.cell(row=row, column=6, value=f"{YEAR_MIN}-{YEAR_MAX}")
         ws.cell(row=row, column=7, value="English")
         ws.cell(row=row, column=8, value="Title+Abs")
         ws.cell(row=row, column=9, value=int(entry["raw_hits"]))

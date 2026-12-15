@@ -1,0 +1,6 @@
+dedup_id,year,decision,reason,title
+UREC-333,2026,EXCLUDE-FT,Out of scope: automotive fuel consumption (1974 Motor Trend car dataset); no maritime or vessel content,Fuel Consumption Prediction: A Comparative Analysis of Machine Learning Paradigms
+REC-049,2019,EXCLUDE-FT,No English full text: article body in Korean (English abstract only),A Study on the Prediction of Fuel Consumption of a Ship Using the Principal Component Analysis
+REC-081,2020,EXCLUDE-FT,No English full text: article body in Russian (English abstract only),Nonlinear model of a dynamic system for forecasting of fuel consumption of a ship using a neural network
+REC-146,2021,EXCLUDE-FT,No English full text: article body in Russian (English abstract only),Validating propulsion system optimization procedure for a carrier vessel
+UREC-318,2026,EXCLUDE-FT,No English full text: article body in Russian (English abstract only),Engineering principles for integrating internet of things in marine vessel structure and process systems

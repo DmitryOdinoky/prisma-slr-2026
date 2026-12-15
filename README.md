@@ -17,11 +17,40 @@ strings across five databases, date-filtered to 2015–2026.
    → 640 after title screening
      → 302 after abstract screening (288 automated + 14 re-admitted
                                      by manual reviewer reconsideration)
-       → 272 full-text PDFs retrieved (final corpus)
-          13 excluded at full-text assessment (reasons in
-             data/fulltext_assessment_2026-07.csv)
-          17 not retrievable (documented)
+       → 253 full-text PDFs retrieved (corpus as of 11 November 2026)
+          27 excluded at full-text assessment (reasons in
+             data/fulltext_assessment_2026-07.csv and
+             data/fulltext_reassessment_2026-09.csv / -11.csv)
+          22 not retrievable (documented)
 ```
+
+### Search-completeness correction (December 2026)
+
+A review of the search code found that the April and July searches kept only
+the first page of each OpenAlex query (100 records per query, of 1,200–4,200
+hits) and the first page of each Semantic Scholar sub-query. The counts above
+therefore describe a truncated search. All five database searches now walk
+the full result set, and the search was repeated in full on 15 December 2026
+for 2015–2026:
+
+```
+21239 raw records (OpenAlex 20480, Semantic Scholar 385, Scopus 281,
+                   IEEE Xplore 74, arXiv 19); hits = retrieved for every query
+ → 16877 after deduplication
+   → 15947 not already screened in the earlier searches
+     → 9721 after title screening
+       → 1272 after automated abstract screening (394 include,
+              878 without an abstract)
+         → reviewer screening and full-text assessment in progress
+```
+
+The corpus files, PRISMA flow and all derived tables will be regenerated when
+full-text assessment of the newly identified records is complete; until then
+`final_corpus_updated.csv` holds the 253-study corpus of 11 November 2026.
+The R² extraction behind `protocol_classification.csv` was corrected at the
+same time: it now takes only the value a study states as its own result
+(abstract, then conclusions, then body), skips sentences that cite other
+work, and keeps negative values (see `src/analyze_validation_protocol.py`).
 
 Per-search-arm stage counts are in `data/prisma_flow_update.txt`; the original
 17 April searches alone yielded 913 → 593 → 400 → 217 → 196 (+21 not
@@ -56,6 +85,8 @@ src/                            Core reproducible pipeline
   merge_ss.py                   Merge separately-harvested SS records, re-dedup + re-screen
   match_manual_pdfs.py          Match manually-downloaded PDFs to records by content (DOI/title)
   finalize_update.py            Merge new records into the corpus + combined PRISMA flow
+  reharvest_full.py             Complete, resumable re-harvest of all five databases
+                                (full paging; reports hits vs. retrieved per query)
   analyze_validation_protocol.py  Classify papers by validation protocol + headline R^2
                                 (evidence behind the manuscript's Table 2)
 
@@ -63,6 +94,7 @@ src/helpers/                    PDF retrieval aids
   find_links.py                 Find OA link candidates (Unpaywall / S2 / OpenAlex / arXiv)
   fetch_oa_pdfs.py              Auto-fetch open-access PDFs
   build_manual_fetch_list.py    Publisher-grouped click-list for the manual browser pass
+  fetch_openalex_oa.py          Fetch open-access PDFs via OpenAlex OA locations
 
 data/                           Supplementary data (tracked, for reproducibility;
                                 abstracts omitted per source-API terms -- see License)
@@ -82,13 +114,19 @@ data/                           Supplementary data (tracked, for reproducibility
     title_screened_merged.csv   Title-screen verdicts (355 records)
     abstract_screened_merged.csv Abstract-screen verdicts
     PRISMA_search_results_update.xlsx  Full Excel workbook (update searches)
-  final_corpus_updated.csv      Combined 272-study corpus (final)
-  not_retrievable_updated.csv   Combined 35 not-retrievable records
+  final_corpus_updated.csv      Combined 253-study corpus (11 November 2026)
+  not_retrievable_updated.csv   Combined 22 not-retrievable records
   prisma_flow_update.txt        Per-search-arm stage counts
   protocol_classification.csv   Per-paper validation-protocol assignment + headline R^2
   protocol_summary.json         Aggregates behind the manuscript's Table 2
   abstract_reconsider_2026-07.csv  Abstract-stage manual reconsideration audit trail
   fulltext_assessment_2026-07.csv  Full-text assessment of late-retrieved records
+  fulltext_reassessment_2026-09.csv, -11.csv  Documented reviewer reassessments
+  reharvest_2026-12/            Complete re-harvest of 15 December 2026
+    search_log.csv              20 queries, hits vs. records retrieved
+    records_deduplicated.csv    16,877 unique records
+    new_title_screened.csv      Title-screen verdicts for the 15,947 new records
+    new_abstract_screened.csv   Abstract-screen verdicts (9,721 records)
 
 src/baselineTrainerValidator/   Baseline model (gitignored — proprietary data)
 workspace/                      PDFs, outputs, deliverables (gitignored)
@@ -111,7 +149,11 @@ export SCOPUS_API_KEY="your-scopus-key"            # https://dev.elsevier.com/
 export IEEE_API_KEY="your-ieee-xplore-key"         # https://developer.ieee.org/
 ```
 
-OpenAlex and arXiv do not require keys.
+export OPENALEX_API_KEY="your-openalex-key"        # https://openalex.org/settings/api-key (free)
+
+arXiv does not require a key. OpenAlex serves numbered pages without a key up
+to the 10,000th result of a query, under a small shared daily allowance; a
+free key lifts both limits and is needed for cursor paging.
 
 ## Reproduction guide
 
@@ -131,7 +173,7 @@ Three steps in this SLR involved subjective human judgement:
 
 1. **Manual title-screen reconsideration (42 papers).** After the automated keyword title screen produced PASS=173, MAYBE=185, FAIL=235, the reviewer re-examined the 235 FAIL records and re-admitted 42 of them as in-scope (titles that the keyword rules could not classify reliably — typically very short titles or those that name a model architecture rather than the application domain). These 42 records appear with `title_screen=PASS` in `data/title_screened.csv` and are tagged `reconsider` in the Excel workbook so the original automated decision is preserved. Net effect: 173 + 42 + 185 MAYBE = 400 records forwarded to abstract screening. A different reviewer might re-admit a partially different set.
 
-2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (35, combined 2015–2026 corpus).
+2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (22, combined 2015–2026 corpus).
 
 3. **Thematic narrative synthesis.** The cluster-level narratives (T1–T6 discussions) in the manuscript were written by the primary reviewer after reading the full-text corpus. A different reviewer reading the same papers may emphasise different aspects or draw partially different conclusions. The structured data (`paper_extractions.json`, `feature_frequency.csv`) is deterministic; the interpretive narrative is inherently reviewer-dependent.
 
@@ -191,6 +233,19 @@ downloads via bot protection regardless of client headers; the affected PDFs
 download normally in a browser. `helpers/build_manual_fetch_list.py`
 generates a publisher-grouped click-list with target filenames so the manual
 pass feeds straight back into the pipeline.
+
+### Complete re-harvest (full paging, all databases)
+
+```bash
+export PRISMA_YEAR_MIN=2015 PRISMA_YEAR_MAX=2026
+OUT=../workspace/outputs/reharvest_2026-12
+python3 reharvest_full.py --out $OUT openalex     # resumable
+python3 reharvest_full.py --out $OUT others       # arXiv, Scopus, IEEE Xplore
+python3 ss_reharvest.py   --out $OUT              # Semantic Scholar
+python3 reharvest_full.py --out $OUT merge        # dedup, diff vs. earlier searches, title screen
+PRISMA_IN_CSV=$OUT/new_title_screened.csv PRISMA_OUT_CSV=$OUT/new_abstract_screened.csv \
+    python3 abstract_screen.py
+```
 
 ### Reproducing with a different PDF set
 

@@ -15,27 +15,33 @@ After title screening                                 400          240
 After abstract screening                              217           71
   INCLUDE                                             136           52
   UNCERTAIN                                            81           19
-Full text retrieved (final corpus)                    195           68
-Excluded at full-text assessment                        9           13
-Not retrievable                                        13            4
+Full text retrieved (final corpus)                    188           65
+Excluded at full-text assessment                       12           15
+Not retrievable                                        17            5
 ------------------------------------------------------------------------
-COMBINED CORPUS                                                    263
+COMBINED CORPUS                                                    253
 
 Year distribution of combined corpus:
   2015: 1
-  2016: 1
   2017: 6
-  2018: 6
-  2019: 11
-  2020: 17
-  2021: 24
+  2018: 5
+  2019: 10
+  2020: 16
+  2021: 23
   2022: 19
   2023: 32
-  2024: 27
-  2025: 62
-  2026: 57
+  2024: 26
+  2025: 61
+  2026: 54
 
 Note (2026-09-09): 9 records reclassified EXCLUDE at full-text reassessment
 (out of scope n=4 incl. 1 review-without-results; whole-proceedings records n=3;
 duplicate arXiv preprint of an included study n=1; grey-literature thesis per E4 n=1);
 see fulltext_reassessment_2026-09.csv for per-record rationale.
+
+Note (2026-11-11): full-text verification pass (every stored PDF matched to its record by
+DOI/title). 20 records had a wrong PDF on file: 13 re-retrieved and re-extracted; 5 could not
+be obtained and were reclassified NOT RETRIEVABLE (REC-480, REC-504, REC-559, REC-585,
+UREC-354). 5 records reclassified EXCLUDE at full text: out of scope n=1 (UREC-333, automotive),
+no English full text n=4 (REC-049 Korean; REC-081, REC-146, UREC-318 Russian);
+see fulltext_reassessment_2026-11.csv. Corpus 263 -> 253.

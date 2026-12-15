@@ -97,9 +97,10 @@ def key_status(key):
         return "throttled"
 
 
-def fetch(sq, headers):
+def fetch(sq, headers, offset=0):
     params = {"query": sq, "fields": "title,authors,year,venue,externalIds,abstract",
-              "limit": 100, "publicationDateOrYear": f"{YEAR_MIN}:{YEAR_MAX}"}
+              "limit": 100, "offset": offset,
+              "publicationDateOrYear": f"{YEAR_MIN}:{YEAR_MAX}"}
     delay = KEYED_DELAY if headers else PUBLIC_DELAY
     for attempt in range(MAX_RETRIES):
         try:
@@ -134,8 +135,11 @@ def main():
     # Resume from whatever a previous run completed.
     done = set()
     rows = []
+    hits = {}
     if state_f.exists():
-        done = set(json.loads(state_f.read_text()).get("done", []))
+        st0 = json.loads(state_f.read_text())
+        done = set(st0.get("done", []))
+        hits = st0.get("hits", {})
     if out_csv.exists():
         rows = list(csv.DictReader(open(out_csv, encoding="utf-8")))
     seen = {(r["title"] or "").strip().lower() for r in rows}
@@ -159,16 +163,31 @@ def main():
 
         print(f"  [{i}/{len(subs)}] {sid}: {sq[:50]}...", flush=True)
 
-        data = fetch(sq, headers)
-        if data == "FORBIDDEN":
-            print("      403 — key rejected; falling back to public tier", flush=True)
-            data = fetch(sq, {})
-        if data is None:
+        # A sub-query can match more than one page (100 records): walk every
+        # page (the relevance search serves offset + limit < 1000).
+        papers, offset, total, failed = [], 0, 0, False
+        while offset < 1000:
+            data = fetch(sq, headers, offset)
+            if data == "FORBIDDEN":
+                print("      403 — key rejected; falling back to public tier", flush=True)
+                headers = {}
+                data = fetch(sq, headers, offset)
+            if data is None or data == "FORBIDDEN":
+                failed = True
+                break
+            if offset == 0:
+                total = data.get("total", 0)
+            papers.extend(data.get("data", []))
+            if "next" not in data:
+                break
+            offset = data["next"]
+        if failed:
             print("      FAILED — will need a re-run", flush=True)
             continue
+        hits[sq] = total
 
         got = 0
-        for p in data.get("data", []):
+        for p in papers:
             tk = (p.get("title") or "").strip().lower()
             if not tk or tk in seen:
                 continue
@@ -194,8 +213,9 @@ def main():
             w = csv.DictWriter(f, fieldnames=FIELDS)
             w.writeheader()
             w.writerows(rows)
-        state_f.write_text(json.dumps({"done": sorted(done)}, indent=1))
-        print(f"      +{got} new (total {len(rows)}) — saved", flush=True)
+        state_f.write_text(json.dumps({"done": sorted(done), "hits": hits}, indent=1))
+        print(f"      {total} hits, {len(papers)} retrieved, +{got} new "
+              f"(total {len(rows)}) — saved", flush=True)
 
 
     missing = [sq for _, sq in subs if sq not in done]

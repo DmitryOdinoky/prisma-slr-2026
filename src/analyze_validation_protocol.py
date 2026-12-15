@@ -15,9 +15,11 @@ temporal/blocked scheme is the binding constraint on the reported number):
   random_kfold      k-fold or shuffled split with no temporal safeguard
   unclear           no protocol language detected
 
-Headline R^2 per paper = the maximum reported R^2 (the number a reader remembers
-and cross-study comparisons quote). Papers reporting no R^2 contribute to the
-counts but not to the median.
+Headline R^2 per paper = the value the study itself states as its result: the
+abstract, else the conclusions, else the body (see headline_r2). Sentences that
+carry a citation are skipped, so values quoted from other work are never
+attributed to the study, and negative R^2 values are kept. Papers reporting no
+R^2 contribute to the counts but not to the median.
 
 This is a transparent heuristic over PDF text, not a hand audit; the per-paper
 assignments are written out (protocol_classification.csv) so they can be spot-
@@ -62,13 +64,24 @@ RANDOM = [
 
 # R^2 appears many ways in these papers: "R2 = 0.95", "R² of 0.95", "R2 score
 # 0.95", "coefficient of determination ... 0.95". Match the label then the first
-# nearby 0.xx value. Constrain to 0-1 downstream to reject stray decimals.
+# nearby value. A leading minus sign is part of the value: a negative R^2 is a
+# legitimate (and informative) result and must not be discarded.
+_NUM = r"([-−–]?\s?[01]?\.\d{2,6})(?!\d)"
+_LINK = r"\s*(?:score|value)?\s*(?:[=:]|of|was|is|reached|reaching|equal to)\s*(?:of\s*)?"
 R2_PATTERNS = [
-    re.compile(r"R\s*[\^]?\s*[²2]\s*[=:]\s*([01]?\.\d{2,5})", re.I),
-    re.compile(r"R\s*[\^]?\s*[²2]\s+(?:score|value|of|was|is|reached|reaching)\s*(?:of\s*)?([01]?\.\d{2,5})", re.I),
-    re.compile(r"\bR\s*-?\s*squared\b[^0-9]{0,25}([01]?\.\d{2,5})", re.I),
-    re.compile(r"coefficient of determination[^0-9]{0,30}([01]?\.\d{2,5})", re.I),
+    re.compile(r"R\s*[\^]?\s*[²2]" + _LINK + _NUM, re.I),
+    re.compile(r"\bR\s*-?\s*squared\b(?:\s*\(R\s*\^?\s*[²2]\))?" + _LINK + _NUM, re.I),
+    re.compile(r"coefficient of determination(?:\s*\(R\s*\^?\s*[²2]\))?" + _LINK + _NUM, re.I),
 ]
+# What follows the number shows when it is not an R^2 level: a difference
+# ("0.004 higher"), or a value that belongs to the next metric ("0.08 RMSE").
+NOT_A_LEVEL = re.compile(r"^\s*(?:(?:and|,)\s*[\d.]+\s*)?(?:%|points?\b|higher|lower|more\b|less\b|better|worse|"
+                         r"improv|increas|decreas|RMSE|MAE|MAPE|MSE)", re.I)
+# A sentence carrying a citation reports somebody else's result.
+CITED = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]"
+                   r"|\(\s*[A-Z][A-Za-z-]+(?: et al\.?| and [A-Z][a-z]+)?,? \d{4}\s*\)"
+                   r"|\bet al\.")
+TRAINING = re.compile(r"\btrain(?:ing)?\b", re.I)
 
 
 def classify(text):
@@ -82,24 +95,64 @@ def classify(text):
     return "unclear"
 
 
-def headline_r2(text, extracted):
-    vals = []
-    # from structured extraction
-    for m in extracted or []:
-        if m.get("metric") == "R2":
-            try:
-                v = float(m["value"])
-                if 0 <= v <= 1:
-                    vals.append(v)
-            except (ValueError, TypeError):
-                pass
-    # from text (catches papers the extractor missed)
+def _sections(text):
+    """(abstract span, conclusion span or None) as character offsets."""
+    lo = text.lower()
+    a = lo.find("abstract")
+    a = 0 if a < 0 or a > 4000 else a
+    intro = re.search(r"\n\s*(?:1\.?\s*)?introduction\b", lo)
+    a_end = intro.start() if intro and a < intro.start() < 8000 else min(len(text), a + 3500)
+    refs = [m.start() for m in re.finditer(r"\n\s*references\b", lo)]
+    c_end = refs[-1] if refs else len(text)
+    concl = [m.start() for m in re.finditer(
+        r"\n\s*(?:\d+\.?\s*)?(?:conclusions?|concluding remarks)\b", lo) if m.start() < c_end]
+    return (a, a_end), ((concl[-1], c_end) if concl else None)
+
+
+def headline_r2(text):
+    """Return (value, source) for the R^2 the study itself reports as its result.
+
+    Only the paper's own statements count: any sentence that carries a citation
+    is skipped, so a value quoted from related work cannot be attributed to the
+    study. The value is taken from where the authors state their result, in
+    order of precedence:
+      abstract    -> the best value stated in the abstract
+      conclusion  -> otherwise the best value stated in the conclusions
+      body        -> otherwise the best value in the body, ignoring sentences
+                     about training-set fit
+    Values are accepted over [-5, 1]; negative R^2 is retained.
+    """
+    hits = []
     for rx in R2_PATTERNS:
-        for mm in rx.finditer(text):
-            v = float(mm.group(1))
-            if 0 <= v <= 1:
-                vals.append(v)
-    return max(vals) if vals else None
+        for m in rx.finditer(text):
+            try:
+                v = float(m.group(1).replace("−", "-").replace("–", "-").replace(" ", ""))
+            except ValueError:
+                continue
+            if not -5 <= v <= 1:
+                continue
+            if NOT_A_LEVEL.match(text[m.end():m.end() + 30]):
+                continue
+            s0 = max(text.rfind(". ", 0, m.start()), text.rfind("\n\n", 0, m.start()))
+            s1 = text.find(". ", m.end())
+            sent = text[s0 + 1: s1 if s1 >= 0 else len(text)]
+            if CITED.search(sent):
+                continue
+            hits.append((m.start(), v, bool(TRAINING.search(sent))))
+    if not hits:
+        return None, ""
+    (a0, a1), concl = _sections(text)
+    in_abs = [v for p, v, _ in hits if a0 <= p < a1]
+    if in_abs:
+        return max(in_abs), "abstract"
+    if concl:
+        in_con = [v for p, v, _ in hits if concl[0] <= p < concl[1]]
+        if in_con:
+            return max(in_con), "conclusion"
+    body = [v for _, v, tr in hits if not tr]
+    if body:
+        return max(body), "body"
+    return None, ""
 
 
 def main():
@@ -116,16 +169,16 @@ def main():
         tf = TEXTS / f"{did}.txt"
         if not tf.exists():
             rows.append({"dedup_id": did, "year": r.get("year", ""),
-                         "protocol": "no_text", "r2": ""})
+                         "protocol": "no_text", "r2": "", "r2_source": ""})
             continue
         text = tf.read_text(encoding="utf-8", errors="ignore")
         proto = classify(text)
-        r2 = headline_r2(text, metrics.get(did))
-        rows.append({"dedup_id": did, "year": r.get("year", ""),
-                     "protocol": proto, "r2": "" if r2 is None else round(r2, 4)})
+        r2, src = headline_r2(text)
+        rows.append({"dedup_id": did, "year": r.get("year", ""), "protocol": proto,
+                     "r2": "" if r2 is None else round(r2, 4), "r2_source": src})
 
     with open(OUT / "protocol_classification.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["dedup_id", "year", "protocol", "r2"])
+        w = csv.DictWriter(f, fieldnames=["dedup_id", "year", "protocol", "r2", "r2_source"])
         w.writeheader()
         w.writerows(rows)
 
