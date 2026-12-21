@@ -124,16 +124,6 @@
   "ml": "CatBoost",
   "gain": "--"
  },
- "UREC-017": {
-  "baseline": "sea-trial power curve (propeller law)",
-  "ml": "XGBoost, NN, PINN",
-  "gain": "none in test error (below 1\\% of maximum power)"
- },
- "REC-228": {
-  "baseline": "resistance and propulsion model (synthetic pre-training)",
-  "ml": "neural network, transfer learning",
-  "gain": "better with limited data (figures only)"
- },
  "UREC-106": {
   "baseline": "resistance and propulsion model (synthetic pre-training)",
   "ml": "neural network, LoRA fine-tuning",
@@ -167,11 +157,6 @@
  "XREC-00838": {
   "baseline": "ship--engine--propeller matching model",
   "ml": "random forest",
-  "gain": "--"
- },
- "XREC-05561": {
-  "baseline": "bottom-up engineering fuel calculation",
-  "ml": "tree ensembles",
   "gain": "--"
  },
  "XREC-05592": {

@@ -26,10 +26,9 @@ for f in ["workspace/outputs/paper_extractions.json",
 # excluded at the full-corpus reassessment of December 2026)
 _ids = {r["dedup_id"] for r in csv.DictReader(open(REPO / "data/final_corpus_updated.csv", encoding="utf-8"))}
 extr = [p for p in extr if p["dedup_id"] in _ids]
-# Vessel, protocol and R2 come from the reviewer-verified characteristics
-# (data/study_characteristics_verified.csv); method families, targets and data
-# sources are keyword descriptors of the full text and are reliable as corpus
-# aggregates rather than per study.
+# All characteristics were recorded from the full text of each study
+# (data/study_characteristics_verified.csv, data/study_methods_sources_verified.csv).
+ms = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/study_methods_sources_verified.csv", encoding="utf-8"))}
 ver = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/study_characteristics_verified.csv", encoding="utf-8"))}
 
 rows = []
@@ -47,9 +46,12 @@ for p in sorted(extr, key=lambda x: (x.get("year") or "", x["dedup_id"])):
         "Reported test R2": v["r2_test"],
         "R2 under time-aware design (studies reporting both)": v["r2_temporal"],
         "Physics-hybrid pattern": "" if v["hybrid"] == "none" else v["hybrid"],
-        "Data source (keywords)": "; ".join(p.get("data", {}).get("sources", [])),
-        "Method families (keywords)": "; ".join(p.get("methods", [])),
-        "Prediction target (keywords)": "; ".join(p.get("targets", [])),
+        "Prediction target": v["target"],
+        "Predicted quantity (as stated)": ms[did]["target_detail"],
+        "Data sources": ms[did]["data_sources"],
+        "Sampling interval": ms[did]["sampling"],
+        "Method families evaluated": ms[did]["methods"],
+        "Proposed or best family": ms[did]["proposed"],
     })
 
 out = REPO / "workspace/outputs/table_S1.csv"

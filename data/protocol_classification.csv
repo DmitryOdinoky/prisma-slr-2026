@@ -1,6 +1,6 @@
 dedup_id,year,protocol,r2,r2_source
 REC-001,2025,random_kfold,0.9867,conclusion
-REC-002,2025,random_kfold,,
+REC-002,2026,random_kfold,,
 REC-003,2025,random_kfold,,
 REC-005,2023,random_kfold,,
 REC-006,2025,random_kfold,,
@@ -27,7 +27,6 @@ REC-035,2022,random_kfold,,
 REC-036,2025,random_kfold,,
 REC-037,2023,random_kfold,0.95,abstract
 REC-039,2024,random_kfold,,
-REC-040,2022,random_kfold,,
 REC-043,2023,unclear,,
 REC-050,2021,unclear,,
 REC-053,2021,temporal_holdout,,
@@ -57,7 +56,6 @@ REC-229,2022,random_kfold,,
 REC-231,2025,random_kfold,0.9284,body
 REC-236,2020,random_kfold,,
 REC-237,2020,unclear,,
-REC-238,2024,unclear,0.8324,body
 REC-239,2024,random_kfold,,
 REC-245,2025,unclear,,
 REC-249,2023,random_kfold,,
@@ -94,7 +92,6 @@ REC-492,2024,temporal_holdout,,
 REC-494,2025,random_kfold,0.9981,body
 REC-495,2022,temporal_holdout,0.966,conclusion
 REC-499,2015,random_kfold,,
-REC-500,2023,random_kfold,,
 REC-501,2025,random_kfold,0.9746,body
 REC-502,2024,random_kfold,,
 REC-503,2025,random_kfold,,
@@ -103,7 +100,6 @@ REC-509,2025,random_kfold,0.95,body
 REC-511,2025,unclear,0.863,body
 REC-520,2025,unclear,,
 REC-541,2025,unclear,,
-REC-542,2024,unclear,,
 REC-558,2025,unclear,,
 UREC-001,2026,random_kfold,,
 UREC-003,2026,unclear,0.9904,body
@@ -112,7 +108,6 @@ UREC-018,2026,temporal_holdout,0.991,body
 UREC-020,2026,temporal_holdout,,
 UREC-027,2026,temporal_holdout,0.982,abstract
 UREC-029,2026,temporal_holdout,,
-UREC-031,2026,random_kfold,,
 UREC-033,2026,unclear,,
 UREC-039,2026,unclear,,
 UREC-058,2026,temporal_holdout,0.9544,conclusion
@@ -125,9 +120,7 @@ UREC-285,2026,unclear,,
 UREC-292,2026,random_kfold,0.982,conclusion
 UREC-307,2026,random_kfold,,
 UREC-310,2026,blocked_cv,0.978,body
-UREC-017,2026,random_kfold,,
 REC-353,2023,unclear,,
-REC-228,2025,random_kfold,,
 UREC-106,2026,random_kfold,,
 REC-294,2024,temporal_holdout,,
 REC-066,2021,unclear,,
@@ -139,7 +132,6 @@ REC-397,2019,random_kfold,,
 REC-073,2020,random_kfold,,
 REC-493,2025,random_kfold,,
 REC-496,2023,unclear,0.917,body
-XREC-00005,2026,temporal_holdout,0.99,abstract
 XREC-00007,2026,temporal_holdout,0.993,body
 XREC-00012,2026,random_kfold,,
 XREC-00041,2026,unclear,0.9991,body
@@ -150,7 +142,6 @@ XREC-00323,2026,random_kfold,0.81,body
 XREC-00378,2024,unclear,,
 XREC-00413,2025,random_kfold,0.9865,body
 XREC-00465,2023,random_kfold,,
-XREC-00473,2025,random_kfold,1.0,abstract
 XREC-00480,2024,random_kfold,,
 XREC-00492,2019,random_kfold,,
 XREC-00509,2026,temporal_holdout,,
@@ -167,8 +158,6 @@ XREC-00587,2022,random_kfold,,
 XREC-00590,2026,random_kfold,0.96,conclusion
 XREC-00605,2026,random_kfold,0.913,abstract
 XREC-00609,2026,random_kfold,,
-XREC-00613,2026,temporal_holdout,,
-XREC-00623,2024,random_kfold,,
 XREC-00632,2022,unclear,,
 XREC-00643,2026,unclear,,
 XREC-00644,2020,random_kfold,,
@@ -179,7 +168,6 @@ XREC-00691,2020,unclear,,
 XREC-00693,2025,random_kfold,,
 XREC-00706,2018,unclear,,
 XREC-00718,2025,random_kfold,0.99,abstract
-XREC-00719,2025,unclear,,
 XREC-00727,2020,random_kfold,,
 XREC-00735,2026,random_kfold,,
 XREC-00750,2024,unclear,,
@@ -202,7 +190,6 @@ XREC-01353,2025,random_kfold,0.9863,body
 XREC-01528,2025,unclear,0.76,body
 XREC-03668,2025,random_kfold,0.888,conclusion
 XREC-03725,2022,temporal_holdout,,
-XREC-05561,2026,random_kfold,,
 XREC-05592,2026,random_kfold,,
 XREC-05706,2020,unclear,,
 XREC-07349,2026,temporal_holdout,,

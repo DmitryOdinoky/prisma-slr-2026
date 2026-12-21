@@ -56,29 +56,15 @@ fig.savefig(OUT / "fig_pubs_per_year.pdf")
 print(f"fig_pubs_per_year.pdf: sum={sum(vals)} (verified {N})")
 
 # ── Figure 3: method-family prevalence ─────────────────────────────────────
-extr = []
-for f in ["workspace/outputs/paper_extractions.json",
-          "workspace/outputs/update_2026_final/extractions_2026_all.json",
-          "workspace/outputs/update_2026_final/extractions_recovered.json",
-          "workspace/outputs/reharvest_2026-12/extractions_included.json"]:
-    extr += json.load(open(REPO / f, encoding="utf-8"))["papers"]
-# keep only studies of the final corpus (the extraction files also hold records
-# excluded at the full-corpus reassessment of December 2026)
+# Families a study itself trains and evaluates, recorded from the full text
+# (data/study_methods_sources_verified.csv); the six most frequent are shown.
 _ids = {r["dedup_id"] for r in csv.DictReader(open(REPO / "data/final_corpus_updated.csv", encoding="utf-8"))}
-extr = [p for p in extr if p["dedup_id"] in _ids]
-fams = [
-    ("MLP/ANN", lambda m: "mlp/ann" in m),
-    ("Random forest", lambda m: "random forest" in m),
-    ("SVM/SVR", lambda m: "svm" in m),
-    ("Gradient boosting", lambda m: bool(set(m) & {"xgboost", "lightgbm", "gradient boosting", "catboost"})),
-    ("LSTM", lambda m: "lstm" in m),
-    ("Transformers", lambda m: "transformer" in m),
-]
-counts = [(n, sum(1 for p in extr if f(p.get("methods", [])))) for n, f in fams]
-expected = {"Gradient boosting": 136, "MLP/ANN": 169, "Random forest": 126,
-            "SVM/SVR": 119, "LSTM": 96, "Transformers": 56}
-for n, c in counts:
-    assert c == expected[n], f"{n}: computed {c} != manuscript {expected[n]}"
+_ms = [r for r in csv.DictReader(open(REPO / "data/study_methods_sources_verified.csv", encoding="utf-8"))
+       if r["dedup_id"] in _ids]
+assert len(_ms) == N
+LABEL = {"MLP/ANN": "MLP/ANN", "gradient boosting": "Gradient boosting", "random forest": "Random forest",
+         "linear regression": "Linear regression", "SVM": "SVM/SVR", "recurrent network": "LSTM/GRU"}
+counts = [(lab, sum(1 for r in _ms if fam in r["methods"].split("; "))) for fam, lab in LABEL.items()]
 counts.sort(key=lambda x: x[1])
 
 fig, ax = plt.subplots(figsize=(4.7, 2.1))
@@ -88,10 +74,10 @@ for y, (n, c) in zip(ys, counts):
     ax.text(c + 3, y, str(c), va="center", fontsize=7.5, color=INK)
 ax.set_yticks(ys)
 ax.set_yticklabels([n for n, _ in counts], fontsize=8.5)
-ax.set_xlabel(f"Studies employing the family (of {N}; families overlap)", fontsize=8.5)
+ax.set_xlabel(f"Studies evaluating the family (of {N}; families overlap)", fontsize=8.5)
 ax.set_xlim(0, max(c for _, c in counts) * 1.14)
 ax.spines[["top", "right"]].set_visible(False)
 ax.tick_params(length=0)
 fig.tight_layout()
 fig.savefig(OUT / "fig_method_prevalence.pdf")
-print("fig_method_prevalence.pdf: counts verified against manuscript numbers")
+print("fig_method_prevalence.pdf:", counts)

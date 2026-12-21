@@ -92,3 +92,45 @@ print(f"Online adaptation: {out['online']}")
 print(f"Quantified feature-engineering effect: {out['fe_effect']}")
 print(f"Publication type: {out['doc_type']}")
 json.dump(out, open(REPO / "data/verified_summary.json", "w"), indent=1)
+
+
+# ── methods and data sources recorded from the full text ────────────────────
+def _methods_sources(V=rows):
+    import collections
+    ms = {r["dedup_id"]: r for r in csv.DictReader(
+        open(REPO / "data/study_methods_sources_verified.csv", encoding="utf-8"))}
+    rows = [ms[r["dedup_id"]] for r in V]
+    yr = {r["dedup_id"]: int(float(r["year"])) for r in V}
+    sp = lambda s: [x for x in s.split("; ") if x]
+    n = len(rows)
+    print(f"\nMethods evaluated (studies of {n}); proposed/best; share in 2026 vs earlier")
+    cm = collections.Counter(m for r in rows for m in sp(r["methods"]))
+    cp = collections.Counter(m for r in rows for m in sp(r["proposed"]))
+    n26 = sum(1 for r in rows if yr[r["dedup_id"]] >= 2026)
+    out = {"methods": {}, "sources": {}}
+    for m, c in cm.most_common():
+        a = sum(1 for r in rows if m in sp(r["methods"]) and yr[r["dedup_id"]] >= 2026)
+        print(f"  {m:20s} {c:4d}  proposed {cp[m]:3d}   2026: {100*a/n26:3.0f}%  earlier: {100*(c-a)/(n-n26):3.0f}%")
+        out["methods"][m] = {"evaluated": c, "proposed": cp[m]}
+    k = [len(sp(r["methods"])) for r in rows]
+    print(f"  one family only: {sum(1 for x in k if x == 1)}; three or more: {sum(1 for x in k if x >= 3)}")
+    print("Data sources")
+    cs = collections.Counter(s for r in rows for s in sp(r["data_sources"]))
+    for s, c in cs.most_common():
+        print(f"  {s:20s} {c:4d}")
+        out["sources"][s] = c
+    has = lambda r, s: s in sp(r["data_sources"])
+    print("  sensors without noon reports:", sum(1 for r in rows if has(r, "onboard sensors") and not has(r, "noon reports")),
+          "| noon reports without sensors:", sum(1 for r in rows if has(r, "noon reports") and not has(r, "onboard sensors")),
+          "| both:", sum(1 for r in rows if has(r, "noon reports") and has(r, "onboard sensors")))
+    tg = collections.Counter(t for r in V for t in r["target"].split("; ") if t)
+    print("Targets:", dict(tg))
+    out["targets"] = dict(tg)
+    return out
+
+
+_ms = _methods_sources()
+_p = REPO / "data/verified_summary.json"
+_j = json.loads(_p.read_text())
+_j.update(_ms)
+_p.write_text(json.dumps(_j, indent=1))

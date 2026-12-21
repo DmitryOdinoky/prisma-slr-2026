@@ -1,9 +1,9 @@
 {
- "n_corpus": 211,
+ "n_corpus": 198,
  "protocol": {
   "random": {
-   "n": 69,
-   "share": 0.327,
+   "n": 67,
+   "share": 0.338,
    "n_r2": 48,
    "median": 0.982,
    "q1": 0.947,
@@ -12,8 +12,8 @@
    "lt_090": 4
   },
   "blocked": {
-   "n": 21,
-   "share": 0.1,
+   "n": 19,
+   "share": 0.096,
    "n_r2": 12,
    "median": 0.944,
    "q1": 0.86,
@@ -22,28 +22,28 @@
    "lt_090": 5
   },
   "temporal": {
-   "n": 33,
-   "share": 0.156,
-   "n_r2": 16,
+   "n": 30,
+   "share": 0.152,
+   "n_r2": 15,
    "median": 0.94,
-   "q1": 0.926,
-   "q3": 0.968,
+   "q1": 0.932,
+   "q3": 0.969,
    "ge_099": 2,
-   "lt_090": 3
+   "lt_090": 2
   },
   "both": {
-   "n": 16,
+   "n": 15,
    "share": 0.076,
-   "n_r2": 7,
-   "median": 0.977,
-   "q1": 0.967,
-   "q3": 0.987,
-   "ge_099": 2,
+   "n_r2": 6,
+   "median": 0.974,
+   "q1": 0.965,
+   "q3": 0.982,
+   "ge_099": 1,
    "lt_090": 0
   },
   "other": {
-   "n": 5,
-   "share": 0.024,
+   "n": 3,
+   "share": 0.015,
    "n_r2": 2,
    "median": 0.97,
    "q1": 0.965,
@@ -52,24 +52,24 @@
    "lt_090": 0
   },
   "not stated": {
-   "n": 67,
-   "share": 0.318,
-   "n_r2": 49,
+   "n": 64,
+   "share": 0.323,
+   "n_r2": 47,
    "median": 0.954,
-   "q1": 0.924,
-   "q3": 0.982,
+   "q1": 0.926,
+   "q3": 0.984,
    "ge_099": 10,
    "lt_090": 8
   }
  },
- "mwu_random_gt_timeaware_p": 0.0055,
+ "mwu_random_gt_timeaware_p": 0.0096,
  "timeaware": {
-  "n_r2": 28,
+  "n_r2": 27,
   "median": 0.94,
-  "q1": 0.893,
-  "q3": 0.973,
+  "q1": 0.905,
+  "q3": 0.975,
   "ge_099": 4,
-  "lt_090": 8
+  "lt_090": 7
  },
  "both_pairs": [
   [
@@ -78,35 +78,102 @@
    0.845
   ],
   [
-   "XREC-00005",
-   0.99,
-   -0.36
-  ],
-  [
    "XREC-00260",
    0.9623,
    0.6369
   ]
  ],
  "vessels": {
-  "stated": 197,
-  "single": 139,
-  "two_to_five": 33,
-  "more_than_five": 25,
-  "not_stated": 14
+  "stated": 186,
+  "single": 132,
+  "two_to_five": 31,
+  "more_than_five": 23,
+  "not_stated": 12
  },
  "multi_step": 7,
  "hybrid": {
   "constrained loss": 3,
   "physics-as-feature": 11,
-  "physics-residual": 10,
-  "serial/parallel grey-box": 14
+  "physics-residual": 8,
+  "serial/parallel grey-box": 13
  },
  "online": 8,
  "doc_type": {
-  "journal article": 155,
-  "preprint": 8,
-  "conference paper": 48
+  "journal article": 151,
+  "conference paper": 47
  },
- "fe_effect": 49
+ "fe_effect": 49,
+ "methods": {
+  "MLP/ANN": {
+   "evaluated": 115,
+   "proposed": 50
+  },
+  "gradient boosting": {
+   "evaluated": 94,
+   "proposed": 44
+  },
+  "random forest": {
+   "evaluated": 86,
+   "proposed": 33
+  },
+  "linear regression": {
+   "evaluated": 80,
+   "proposed": 12
+  },
+  "SVM": {
+   "evaluated": 58,
+   "proposed": 5
+  },
+  "recurrent network": {
+   "evaluated": 43,
+   "proposed": 23
+  },
+  "decision tree": {
+   "evaluated": 35,
+   "proposed": 0
+  },
+  "other": {
+   "evaluated": 31,
+   "proposed": 12
+  },
+  "kNN": {
+   "evaluated": 18,
+   "proposed": 1
+  },
+  "transformer": {
+   "evaluated": 14,
+   "proposed": 9
+  },
+  "stacking/ensemble": {
+   "evaluated": 13,
+   "proposed": 12
+  },
+  "Gaussian process": {
+   "evaluated": 8,
+   "proposed": 7
+  },
+  "CNN/TCN": {
+   "evaluated": 7,
+   "proposed": 2
+  },
+  "KAN": {
+   "evaluated": 2,
+   "proposed": 2
+  }
+ },
+ "sources": {
+  "onboard sensors": 154,
+  "external metocean": 85,
+  "noon reports": 58,
+  "AIS": 31,
+  "other": 13,
+  "sea trial": 1
+ },
+ "targets": {
+  "fuel consumption": 148,
+  "power": 47,
+  "emissions": 4,
+  "speed": 23,
+  "other": 4
+ }
 }

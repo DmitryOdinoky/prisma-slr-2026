@@ -61,45 +61,34 @@ def group(name, dids, cap=CAP):
             "cite": "\\cite{" + ",".join(keys) + "}", "members": sel}
 
 
-def with_method(m):
-    return [p["dedup_id"] for p in extr if m in p.get("methods", [])]
+ver = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/study_characteristics_verified.csv", encoding="utf-8"))}
+ms = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/study_methods_sources_verified.csv", encoding="utf-8"))}
+year = {d: int(float(r["year"])) for d, r in ver.items()}
 
 
-def with_any_method(ms):
-    return [p["dedup_id"] for p in extr if set(p.get("methods", [])) & set(ms)]
+def has(field, value, table=ms):
+    return [d for d, r in table.items() if d in _ids and value in r[field].split("; ")]
 
 
-def with_target(t):
-    return [p["dedup_id"] for p in extr if t in p.get("targets", [])]
-
-
-def with_source(s):
-    return [p["dedup_id"] for p in extr if s in p.get("data", {}).get("sources", [])]
-
-
-groups = [
-    group("GB variants (131)", with_any_method(["xgboost", "lightgbm", "gradient boosting", "catboost"])),
-    group("MLP/ANN (184)", with_method("mlp/ann")),
-    group("Random forest (140)", with_method("random forest")),
-    group("SVM/SVR (132)", with_method("svm")),
-    group("LSTM (114)", with_method("lstm")),
-    group("Transformers (58)", with_method("transformer")),
-    group("Target: fuel consumption (220)", with_target("fuel consumption")),
-    group("Target: efficiency (240)", with_target("efficiency")),
-    group("Target: shaft power (139)", with_target("shaft power")),
-    group("Source: reanalysis-fused (144)", with_source("noon + weather")),
-    group("Source: sensor/IoT (149)", with_source("sensor/iot")),
-    group("Source: noon reports (86)", with_source("noon report")),
-    group("Source: AIS (84)", with_source("ais")),
-    group("Protocol: random k-fold (141)",
-          [d for d, r in proto.items() if r["protocol"] == "random_kfold"]),
-    group("Protocol: temporal holdout (26)",
-          [d for d, r in proto.items() if r["protocol"] == "temporal_holdout"]),
-    group("Physics-hybrid set (4.3)",
-          with_any_method(["grey-box", "physics-informed"]), cap=8),
-    group("Online adaptation set (4.5)",
-          [p["dedup_id"] for p in extr if p.get("cluster") == "T4"], cap=10),
-]
+groups = [group(name, ids) for name, ids in [
+    ("MLP/ANN", has("methods", "MLP/ANN")),
+    ("Gradient boosting", has("methods", "gradient boosting")),
+    ("Random forest", has("methods", "random forest")),
+    ("Linear regression", has("methods", "linear regression")),
+    ("SVM/SVR", has("methods", "SVM")),
+    ("Recurrent", has("methods", "recurrent network")),
+    ("Transformers", has("methods", "transformer")),
+    ("Target: fuel consumption", has("target", "fuel consumption", ver)),
+    ("Target: power", has("target", "power", ver)),
+    ("Target: speed", has("target", "speed", ver)),
+    ("Source: onboard sensors", has("data_sources", "onboard sensors")),
+    ("Source: external metocean", has("data_sources", "external metocean")),
+    ("Source: noon reports", has("data_sources", "noon reports")),
+    ("Source: AIS", has("data_sources", "AIS")),
+    ("Protocol: random", has("protocol", "random", ver)),
+    ("Protocol: temporal", has("protocol", "temporal", ver)),
+    ("Protocol: blocked", has("protocol", "blocked", ver)),
+]]
 
 out = REPO / "workspace/outputs/citation_groups.json"
 out.write_text(json.dumps(groups, indent=1))

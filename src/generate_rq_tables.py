@@ -115,7 +115,6 @@ BOTH = [
     ("nguyen2023", "56 container ships", "$R^2$ 0.972", "$R^2$ 0.879 (unseen size class)"),
     ("vorkapi2026", "LPG carrier", "$R^2$ 0.978", "$R^2$ 0.788 (chronological)"),
     ("habibzahmani2026", "bulk carrier", "$R^2$ 0.998", "7\\% lower $R^2$ (chronological)"),
-    ("chittamuru2026", "coast guard ship", "$R^2$ 0.99 (random forest)", "$R^2$ $-0.36$ (chronological)"),
     ("du2026", "21 vessels", "$R^2$ 0.962", "$R^2$ 0.637 (chronological)"),
 ]
 rows41 = [" & ".join([study(key2did[k]), v, a, b]) + r" \\" for k, v, a, b in BOTH]
