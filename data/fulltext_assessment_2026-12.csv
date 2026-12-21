@@ -1,0 +1,183 @@
+dedup_id,year,decision,reason,title
+XREC-00005,2026,INCLUDE,,"Time-Aware Validation of Machine Learning Fuel Consumption Models: Evidence from 1\,Hz Operational Data, CCGS Sir Wilfrid Laurier"
+XREC-00007,2026,INCLUDE,,"Machine Learning-Based Ship Fuel Consumption Prediction: A Validation Framework Linking Information Availability, Loss Alignment and Out-of-Time Evaluation"
+XREC-00012,2026,INCLUDE,,Hybrid Data-Driven Modeling and Control of Ship Fuel Consumption Using Explainable Machine Learning
+XREC-00022,2026,INCLUDE,,EU MRV-Based Fleet-Level Benchmarking of Container Ship Distance-Normalised Fuel Consumption Using Explainable Machine Learning
+XREC-00041,2026,INCLUDE,,Prediction and Monitoring of Vessel Speed Under Environmental Influences Using a Hybrid Grey-Box Machine Learning Model
+XREC-00071,2022,INCLUDE,,Power prediction for a vessel without recorded data using data fusion from a fleet of vessels
+XREC-00084,2023,EXCLUDE-FT,Not a full study: poster or extended abstract,Fuel consumption reduction in tuna purse seiners using oceanographic data and genetic algorithms
+XREC-00135,2026,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Intelligent System for Analyzing Efficient Fuel Use on Marine Ships
+XREC-00185,2026,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Evaluating the Economic Implications of Speed Changes on Container Ship Operations
+XREC-00197,2026,INCLUDE,,A multi-source heterogeneous residual stacking and integration algorithm for energy consumption prediction of new energy vessels
+XREC-00258,2026,INCLUDE,,A Multi-Mode Online Learning Framework for Drift-Aware Maritime Fuel Consumption Prediction
+XREC-00323,2026,INCLUDE,,AI-Driven Operational Performance Assessment: Isolating the Human Factor in Maritime Energy Management
+XREC-00378,2024,INCLUDE,,An LSTM-Based Approach to Fuel Consumption Estimation in Digital Twin Ship
+XREC-00384,2024,EXCLUDE-FT,No quantitative accuracy metric reported,Assessment of Machine Learning Procedures for Forecasting Ship Fuel Ingestion
+XREC-00387,2026,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Hydrogen fuel cells for green shipping: A machine learning-based power prediction framework
+XREC-00394,2024,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",The Machine Learning for Predicting Gas Turbine Performance in Naval Vessels
+XREC-00408,2023,INCLUDE,,Ship speed vs power or fuel consumption: Are laws of physics still valid? Regression analysis pitfalls and misguided policy implications
+XREC-00409,2026,INCLUDE,,Physics-informed probabilistic modelling of ship arrival time and fuel consumption under wave-induced uncertainty
+XREC-00413,2025,INCLUDE,,Retrofitted Gate Rudder System In Situ Performance Analysis Using Data-Driven Method
+XREC-00415,2026,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Towards the Digital Twin-Enabled v2i Monitoring of Ship Power Plants under Real Operating Conditions
+XREC-00437,2021,INCLUDE,,Analysis and prediction of ship energy efficiency based on the MRV system
+XREC-00451,2025,INCLUDE,,Forecasting and Feature Analysis of Ship Fuel Consumption by Explainable Machine Learning Approaches
+XREC-00465,2023,INCLUDE,,A new power prediction method using ship in-service data: a case study on a general cargo ship
+XREC-00473,2025,INCLUDE,,Machine Learning-Driven Insights for Optimizing Ship Fuel Consumption: Predictive Modeling and Operational Efficiency
+XREC-00480,2024,INCLUDE,,Ship fuel consumption prediction based on transfer learning: Models and applications
+XREC-00492,2019,INCLUDE,,Predicting Dynamic Fuel Oil Consumption on Ships with Automated Machine Learning
+XREC-00509,2026,INCLUDE,,A structured data-driven methodology for instantaneous fuel consumption estimation using shaft power meter signals: A container ship case study
+XREC-00510,2023,INCLUDE,,A novel GA-LSTM-based prediction method of ship energy usage based on the characteristics analysis of operational data
+XREC-00525,2021,INCLUDE,,An adaptive hyper parameter tuning model for ship fuel consumption prediction under complex maritime environments
+XREC-00529,2026,INCLUDE,,Ship Fuel Consumption Prediction and Optimization Under Limited Logbook Data: A Bunker Vessel Case Study
+XREC-00532,2020,INCLUDE,,Utilization of a deep learning-based fuel consumption model in choosing a liner shipping route for container ships in Asia
+XREC-00537,2022,INCLUDE,,Data-Driven Prediction of Ship Propulsion Power Using Spark Parallel Random Forest on Comprehensive Ship Operation Data
+XREC-00543,2026,INCLUDE,,Data-Driven Fuel Consumption Prediction of a Dual-Fuel LNG Carrier: Feature-Set Comparison and SHAP-Based Interpretation
+XREC-00552,2021,EXCLUDE-FT,Grey literature: thesis,Power-Split Strategies for Hybrid Marine Propulsion Plants in Transient Loading Conditions for Optimal Energy Management and Emissions Reduction
+XREC-00553,2024,INCLUDE,,A fuel consumption prediction model for ships based on historical voyages and meteorological data
+XREC-00560,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Analysis of the Effectiveness of Monitoring Ship Fuel Consumption at PT XYZ in Jakarta Using the Vessel Monitoring System (VMS)
+XREC-00570,2021,INCLUDE,,Comparative analysis on the fuel consumption prediction model for bulk carriers from ship launching to current states based on sea trial data and machine learning technique
+XREC-00582,2026,INCLUDE,,Physics-informed residual learning for ship speed prediction across wind–wave–current scenarios
+XREC-00586,2026,INCLUDE,,Enhancing transfer learning strategies for ship fuel consumption prediction under data scarcity
+XREC-00587,2022,INCLUDE,,Fishing the waves: comparing GAMs and random forest to evaluate the effect of changing marine conditions on the energy performance of vessels
+XREC-00590,2026,INCLUDE,,Physics-informed feature reconstruction integrated with selective freezing transfer strategy for cross-domain fuel consumption prediction of heterogeneous ships
+XREC-00605,2026,INCLUDE,,Ship fuel prediction and optimization via segregated dual-loss ensemble learning
+XREC-00613,2026,INCLUDE,,Comparative study of global pooling for pre-departure ship fuel consumption prediction: Advantages over per-ship and adaptation-based approaches
+XREC-00623,2024,INCLUDE,,A Data-Driven Model for Rapid CII Prediction
+XREC-00625,2023,EXCLUDE-FT,"Out of scope: routing, voyage or speed optimisation without an evaluated performance-prediction model",Speed Optimization in Bulk Carriers: A Weather-Sensitive Approach for Reducing Fuel Consumption
+XREC-00628,2026,INCLUDE,,Confidence-Weighted Explainable Learning for Vessel Fuel-Consumption Analysis: A Multi-Model Comparative Framework
+XREC-00632,2022,INCLUDE,,Application of Regression Analysis Using Broad Learning System for Time-Series Forecast of Ship Fuel Consumption
+XREC-00639,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Optimization and efficiency strategies demonstrate fuel savings while maximizing science collection on a fishery survey
+XREC-00643,2026,INCLUDE,,A multi-task learning framework for probabilistic interval prediction of ship fuel consumption using CNN-LSTM networks
+XREC-00644,2020,INCLUDE,,Fitting Analysis of Inland Ship Fuel Consumption Considering Navigation Status and Environmental Factors
+XREC-00654,2025,INCLUDE,,Exploring Time-Series Deep Learning Models for Ship Fuel Consumption Prediction
+XREC-00662,2024,EXCLUDE-FT,Out of scope: unsupervised operating-profile analysis without a predictive model,Data-driven ship typical operational conditions: A benchmark tool for assessing ship emissions
+XREC-00674,2024,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Ship Engine Model Selection by Applying Machine Learning Classification Techniques Using Imputation and Dimensionality Reduction
+XREC-00680,2026,INCLUDE,,Ship fuel consumption prediction and speed optimization under weather forecast uncertainty using ensemble forecasts
+XREC-00681,2026,INCLUDE,,F2V-Former: Fleet-to-vessel transfer learning guided by static attributes for container vessel fuel consumption prediction
+XREC-00690,2021,EXCLUDE-FT,Not a primary study: book chapter (overview),Tuna Fisheries Fuel Consumption Reduction and Safer Operations
+XREC-00691,2020,INCLUDE,,"Prediction of vessel propulsion power from machine learning models based on synchronized AIS-, ship performance measurements and ECMWF weather data"
+XREC-00693,2025,INCLUDE,,Speed optimization of ships based on reinforcement learning
+XREC-00696,2024,EXCLUDE-FT,"Out of scope: routing, voyage or speed optimisation without an evaluated performance-prediction model",Optimizing Maritime Energy Efficiency: A Machine Learning Approach Using Deep Reinforcement Learning for EEXI and CII Compliance
+XREC-00705,2023,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Modelling of ship resistance and power consumption for the global fleet: The MariTEAM model
+XREC-00706,2018,INCLUDE,,Ship Energy Consumption Prediction with Gaussian Process Metamodel
+XREC-00718,2025,INCLUDE,,Evaluating the influence of marine weather parameters uncertainties on the ship fuel consumption with Monte Carlo analysis
+XREC-00719,2025,INCLUDE,,Application of Machine Learning for Fuel Consumption and Emission Prediction in a Marine Diesel Engine Using Diesel and Waste Cooking Oil
+XREC-00722,2023,INCLUDE,,Sensor Data Quality in Ships: A Time Series Forecasting Approach to Compensate for Missing Data and Drift in Measurements of Speed through Water Sensors
+XREC-00724,2026,EXCLUDE-FT,"Out of scope: routing, voyage or speed optimisation without an evaluated performance-prediction model",Physics-informed offline reinforcement learning reduces worst-case fuel risk in maritime routing
+XREC-00727,2020,INCLUDE,,MACHINE LEARNING METHODS IN MONITORING OPERATING BEHAVIOUR OF MARINE TWO-STROKE DIESEL ENGINE
+XREC-00735,2026,INCLUDE,,Comparative study of ship fuel consumption prediction models based on multi-source operational and environmental data under dynamic ocean conditions
+XREC-00736,2025,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Use of Machine Learning for Estimation of Wave Added Resistance and Its Application in Ship Performance Analysis
+XREC-00745,2021,INCLUDE,,Modelling Ships Main and Auxiliary Engine Powers with Regression-Based Machine Learning Algorithms
+XREC-00747,2023,INCLUDE,,Impact of Hull Condition and Propeller Surface Maintenance on Fuel Efficiency of Ocean-Going Vessels
+XREC-00750,2024,INCLUDE,,DAPNet: A Dual-Attention Parallel Network for the Prediction of Ship Fuel Consumption Based on Multi-Source Data
+XREC-00752,2026,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Trust Across Boundaries: Blockchain-Based Data Integrity Verification For Reliable Vessel Performance Assessment
+XREC-00773,2025,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Resistance and powering prediction using AutoPower module of AutoShip software case study
+XREC-00781,2022,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Techno-Economic Analysis for Decarbonising of Container Vessels
+XREC-00789,2026,INCLUDE,,Bridging the industrial data gap in smart shipping: utility-oriented generative augmentation for integrated fuel consumption prediction and optimization
+XREC-00797,2026,INCLUDE,,A data-driven framework for attainable ship speed uncertainty under stochastic weather conditions
+XREC-00800,2024,INCLUDE,,Improving Ship Fuel Consumption and Carbon Intensity Prediction Accuracy Based on a Long Short-Term Memory Model with Self-Attention Mechanism
+XREC-00802,2026,INCLUDE,,A novel framework for predicting ship fuel consumption based on Poisson-delayed Markov jump particle swarm optimization
+XREC-00805,2025,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Data-driven model for predicting cargo tank pressure of an LNG carrier considering environmental effects
+XREC-00809,2024,INCLUDE,,Fuel-Saving Route Planning with Data-Driven and Learning-Based Approaches – A Systematic Solution for Harbor Tugs
+XREC-00819,2026,EXCLUDE-FT,Grey literature: thesis,Performance Assessment of a Retrofitting Scrubber System for Improved Fuel Economy using Operational Data
+XREC-00822,2025,INCLUDE,,Dynamic Mode Decomposition-Based Approach for Digital Twin Development in Ship Performance Prediction
+XREC-00826,2026,INCLUDE,,Transparent Explainable Artificial Intelligence with Feature Selection for Accurate Prediction of Ship Fuel Consumption Under Operational and Environmental Variability
+XREC-00835,2024,INCLUDE,,Analysis of Machine Learning Techniques for Improvement Sea Margin Design Crew Boat
+XREC-00838,2024,INCLUDE,,Optimization of Energy Consumption in Ship Propulsion Control under Severe Sea Conditions
+XREC-00841,2019,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Selection of the Best Optimal Operational Parameters to Reduce the Fuel Consumption Based on the Clustering Method of Artificial Neural Networks
+XREC-00858,2026,EXCLUDE-FT,No English full text,Analysis of Ship Carbon Intensity Metrics Based on Energy Boundary Definitions
+XREC-00859,2024,EXCLUDE-FT,Not a full study: poster or extended abstract,Sequential Modeling of Complex Marine Navigation: Case Study on a Passenger Vessel (Student Abstract)
+XREC-00875,2025,INCLUDE,,Improved Fuel Consumption Estimation for Sailing Speed Optimization: Eliminating Log Transformation Bias
+XREC-00885,2023,INCLUDE,,"Power Prediction of a 15,000 TEU Containership: Deep-Learning Algorithm Compared to a Physical Model"
+XREC-00888,2025,INCLUDE,,Optimising the Operation of Ships with Artificial Intelligence Systems
+XREC-00893,2021,INCLUDE,,Physical and Data-Driven Models Hybridisation for Modelling the Dynamic State of a Four-Stroke Marine Diesel Engine
+XREC-00896,2019,INCLUDE,,Dynamic Prediction and Optimization of Energy Efficiency Operational Index (EEOI) for an Operating Ship in Varying Environments
+XREC-00897,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Ship Telemetry in the Oil and Gas Industry: Challenges and Impacts on Operational and Environmental Efficiency
+XREC-00936,2025,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Functional Architecture For The Application Of Supervised Machine Learning In Naval Monitoring And Control Systems
+XREC-00963,2025,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",Nonlinear Model Predictive Control Energy Management Strategy for Hybrid Power Ships Based on Working Condition Identification
+XREC-00965,2025,INCLUDE,,Feature fusion with transformer-LSTM-A and NSGA-III for ship energy efficiency optimization in green shipping
+XREC-00981,2023,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Assessment of added resistance estimates based on monitoring data from a fleet of container vessels
+XREC-00983,2024,INCLUDE,,Assessment of Hull and Propeller Degradation Due to Biofouling Using Tree-Based Models
+XREC-01003,2024,INCLUDE,,A Ship Energy Consumption Prediction Method Based on TGMA Model and Feature Selection
+XREC-01025,2026,INCLUDE,,Transfer Learning Gains Depend on the Evaluation Protocol: A Leakage-Controlled Assessment of Main-Engine Fuel-Flow Prediction Between Sister Ships
+XREC-01036,2025,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",ShipNetSim: An Open-Source Simulator for Real-Time Energy Consumption and Emission Analysis in Large-Scale Maritime Networks
+XREC-01045,2020,INCLUDE,,A multi-task analysis and modelling paradigm using LSTM for multi-source monitoring data of inland vessels
+XREC-01048,2022,EXCLUDE-FT,Grey literature: thesis,Enhancing early-stage energy consumption predictions using dynamic operational voyage data: A grey-box modelling investigation
+XREC-01066,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Fuel Oil Consumption and Carbon Intensity Indicator (CII) Monitoring of Container Ship Using Automatic Identification System (AIS) Data
+XREC-01069,2026,EXCLUDE-FT,"Out of scope: routing, voyage or speed optimisation without an evaluated performance-prediction model",Voyage-level energy management of wind-assisted ships with controllable pitch propellers under realistic metocean conditions
+XREC-01078,2026,INCLUDE,,Condition-aware TabM with gated expert fusion for ship energy consumption prediction
+XREC-01101,2024,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",CFD-Powered Ship Trim Optimization: Integrating ANN for User-Friendly Software Tool Development
+XREC-01105,2025,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",A multi-objective optimisation framework for the design of ship energy systems under operational and environmental uncertainty
+XREC-01108,2025,INCLUDE,,Reduced environmental impact of short sea shipping through optimal propulsion power allocation
+XREC-01120,2026,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Semi-pelagic trawl operation toolkit driven by warp tension recording of bottom otter trawl and explainable machine learning model via sea trial
+XREC-01128,2022,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)","Filtering harbor craft vessels’ fuel data using statistical, decomposition, and predictive methodologies"
+XREC-01143,2024,EXCLUDE-FT,Out of scope: unsupervised operating-profile analysis without a predictive model,Advanced data cluster analyses in digital twin development for marine engines towards ship performance quantification
+XREC-01167,2026,INCLUDE,,Voyage-induced contrastive adaptation for Cross-voyage vessel emission estimation
+XREC-01256,2026,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Practical IT/OT integration of an edge-cloud hybrid digital twin for ship power plants
+XREC-01276,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",A semi-empirical framework for assessing the impact of biofouling on ship powering in tropical waters
+XREC-01293,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study","Advances in Quantifying the Efficiency of Energy Consumption, Conversion, and Transmission on Merchant Ships"
+XREC-01353,2025,INCLUDE,,A stacking ensemble learning approach for accurate and interpretable prediction of ship energy consumption
+XREC-01362,2026,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",A strip-theory-driven DeepONet surrogate for operator learning of wave-added resistance of advancing monohull ships
+XREC-01428,2026,EXCLUDE-FT,No English full text,Classification of models for accounting for greenhouse gas emissionsfrom seagoing ships
+XREC-01429,2024,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Assessing the reliability of a ship energy performance simulation tool through on-board data
+XREC-01507,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Image-Based Hybrid Neural Network Model for Naval Ship Wave Resistance Prediction
+XREC-01516,2026,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Marine engine cylinder exhaust temperature prediction based on PSO-optimized CNN-LSTM-attention network
+XREC-01526,2019,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",A novel data condition and performance hybrid imputation method for energy efficient operations of marine systems
+XREC-01528,2025,INCLUDE,,Estimation of ship operational performance degradation using deep-learning-based fuel oil consumption prediction models
+XREC-01539,2025,EXCLUDE-FT,"Out of scope: routing, voyage or speed optimisation without an evaluated performance-prediction model",AI-Based Scheduling for Cost-Effective Maritime Energy Management
+XREC-01763,2025,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Deep Reinforcement Learning for Optimizing Electronically Controlled Propulsion: A DDPG-Based Approach
+XREC-01778,2024,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Short-Term Exhaust Gas Temperature Trend Prediction of a Marine Diesel Engine Based on an Improved Slime Mold Algorithm-Optimized Bidirectional Long Short-Term Memory—Temporal Pattern Attention Ensemble Model
+XREC-01932,2026,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",Optimizing Waste Heat Recovery in Marine Power Plants
+XREC-02088,2026,INCLUDE,,Statistical Attribution of In-Service Specific Fuel Oil Consumption Deviation to Bunker Fuel Combustion Quality: A Regression-Based Decomposition Framework for Marine Diesel Engines
+XREC-02101,2026,INCLUDE,,Robust Marine Propulsion Performance Forecasting Using Robust Heterogeneous Graph Transformer Network Model
+XREC-02287,2022,EXCLUDE-FT,Not a primary study: book chapter (overview),Data science and advanced analytics for shipping energy systems
+XREC-02288,2021,EXCLUDE-FT,Grey literature: thesis,Neural networks for the prediction of fuel oil consumption for containerships
+XREC-02316,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Operational state and cost assessment of a marine propulsion system based on engine logbook data
+XREC-03654,2024,INCLUDE,,Evaluation of machine learning methodologies for predicting vessel fuel consumption
+XREC-03668,2025,INCLUDE,,Internet of things-driven approach integrated with explainable machine learning models for ship fuel consumption prediction
+XREC-03725,2022,INCLUDE,,Modelling tuna purse seiners fuel efficiency in real-world operations using machine learning approaches
+XREC-03750,2024,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Predicting Sailing Yacht Hull Resistance Using Gaussian Process Regression
+XREC-03757,2025,INCLUDE,,On Predicting Marine Engine Measurements with Synthetic Data in Scarce Dataset
+XREC-03833,2025,INCLUDE,,Maritime IoT-oriented ship speed prediction: Integrating adaptive wavelet analysis and attention-based uncertainty modelling
+XREC-03834,2020,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Real-time data-driven missing data imputation for short-term sensor data of marine systems. A comparative study
+XREC-03936,2024,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",ENHANCING HFO SEPARATOR EFFICIENCY: A DATA-DRIVEN APPROACH TO PETROLEUM SYSTEMS OPTIMIZATION
+XREC-03994,2026,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)","An End-to-End Multi-Output Deep Learning Model With Attention Mechanism for Joint Prediction of Ship Position, Course, and Speed Based on AIS Data"
+XREC-04023,2026,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",A dual‑pooling grouped adaptive attention‑enhanced Gaussian mixture model for interpretable clustering of ship maintenance data
+XREC-04025,2024,INCLUDE,,Study on Maximum Power Limitation of Gillnet Fishing Vessels Based on EEXI
+XREC-04243,2024,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",New Exploration of Emission Abatement Solution for Newbuilding Bulk Carriers
+XREC-04415,2026,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",Leveraging AI for Enhanced Energy Efficiency in the Maritime Industry Optimizing Hydrogen Refueling Station Deployment
+XREC-04479,2026,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Explainable Neuro-Fuzzy Prediction for Trustworthy Decision-Making in Maritime
+XREC-04489,2025,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Experimental and Modelling Study on the Performance of an SI Methanol Marine Engine Under Lean Conditions
+XREC-05559,2024,EXCLUDE-FT,"Out of scope: other maritime topic (trajectory, manoeuvring, data imputation, data integrity, economics)",System identification of a physics-informed ship model for better predictions in wind conditions
+XREC-05561,2026,INCLUDE,,"Modeling Shipping Emissions: Machine Learning, Engineering, and Policy Counterfactuals"
+XREC-05578,2023,INCLUDE,,"Predicting main engine power and emissions for container, cargo, and tanker ships with artificial neural network analysis"
+XREC-05592,2026,INCLUDE,,A Simplified Data-Driven Method for Performance Evaluation of Ships in Actual Sea Conditions
+XREC-05604,2025,EXCLUDE-FT,Not a full study: poster or extended abstract,From Weather to Waypoints: Predicting Fuel Consumption and Optimizing Maritime Routes with ML and Graph Search
+XREC-05619,2016,EXCLUDE-FT,Out of scope: unsupervised operating-profile analysis without a predictive model,Data analysis on marine engine operating regions in relation to ship navigation
+XREC-05647,2024,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",A voyage-level ship performance modelling approach for the simulation of the Finnish-Swedish winter navigation system
+XREC-05648,2021,EXCLUDE-FT,No English full text,Models to predict the parameters of ship voyages in the Arctic: existing approaches and possible ways of development
+XREC-05682,2026,EXCLUDE-FT,Grey literature: thesis,Investigation and Optimization of Ship Propulsion Behavior under Real Operating Conditions
+XREC-05691,2026,EXCLUDE-FT,"No learned component: semi-empirical, descriptive or simulation study",Uncertainty Quantification Within ITTC Full-Scale Extrapolation Procedure for Powering Performance Prediction Using Regression-Based Non-Intrusive Polynomial Chaos Method
+XREC-05706,2020,INCLUDE,,Ship Emission Mitigation Strategies Choice Under Uncertainty
+XREC-05709,2025,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",An Optimal Energy‐Saving Coordination Control System for Sail‐Propeller of Wind‐Assisted Ships
+XREC-05784,2025,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)",Neural Network-Based Ship Power Load Forecasting
+XREC-05838,2023,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",A Comparison of the State-of-the-Art Reinforcement Learning Algorithms for Health-Aware Energy and Emissions Management in Zero-Emission Ships
+XREC-05933,2025,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Dynamic Identification and Prediction of a Marine Parallel IRGT/SOFC Hybrid System Using LSTM Network
+XREC-06166,2026,EXCLUDE-FT,"Out of scope: no ship data (stationary installation, test bench or simulation only)","Multi-objective optimization of marine diesel engine performance using Neural Network, Genetic Algorithm and multi-criteria decision making"
+XREC-07349,2026,INCLUDE,,Incremental learning-based Kolmogorov-Arnold network with automatic drift identification for ship fuel consumption prediction
+XREC-07359,2024,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",An energy trade-off management strategy for hybrid ships based on event-triggered model predictive control
+XREC-07530,2023,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",Energy management strategy for hybrid power ships based on nonlinear model predictive control
+XREC-07777,2026,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control",A Study on the Optimization of Energy Storage Capacity for Ship Hybrid Energy Systems Based on a Two-Layer Optimization Model
+XREC-08655,2025,EXCLUDE-FT,"Out of scope: energy-system design, sizing or control","Cooperative and Hierarchical Optimization Design of Shipboard MVDC System for Adapting to Large, Pulsed Power Load"
+XREC-09264,2020,EXCLUDE-FT,"Out of scope: prediction target is not fuel consumption, speed or propulsion power (machinery state, health or monitoring)",Performance Prediction of Marine Diesel Engine Based on Long Short-Term Memory Network
+XREC-14675,2026,INCLUDE,,A Comparative Study of Ship Fuel Consumption Prediction Models Optimized Using Metaheuristic Algorithms
+XREC-14718,2025,INCLUDE,,Robust Prediction of Ship Propulsion Power with Uncertainty Quantification using Quantile LightGBM
+XREC-14719,2025,INCLUDE,,CNN-BiLSTM-Attention and GA Collaboration for Ship Fuel Consumption Prediction and Speed and Trim Optimization
+XREC-14729,2026,INCLUDE,,A New Unified Methodology for Physics and Data Hybrid Modeling—Showcase in Maritime
+XREC-14784,2024,INCLUDE,,Machine learning-based power prediction for the icebreaker Henry Larsen using vessel motions and environmental data in open water conditions
+XREC-14799,2026,INCLUDE,,Comparing AI and ship hydrodynamics for ship performance estimation
+XREC-14822,2019,EXCLUDE-FT,Grey literature: thesis,Proposing an operational data analytics approach in ship management
+XREC-14823,2024,INCLUDE,,Retrofit modeling for green ships: A data-driven design approach for emission reduction using bunker delivery notes
+XREC-14826,2025,EXCLUDE-FT,Grey literature: thesis,Voyage Segmentation and Propulsive Power Allocation: A Data-Driven Approach for Short Sea Shipping
+XREC-14861,2018,INCLUDE,,Leveraging big data for fuel oil consumption modelling
+XREC-15580,2025,EXCLUDE-FT,Not a full study: poster or extended abstract,Physics-guided ML to build digital twin for wind-assisted propulsion ships

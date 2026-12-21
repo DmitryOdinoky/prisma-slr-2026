@@ -41,13 +41,19 @@ for 2015–2026:
      → 9721 after title screening
        → 1272 after automated abstract screening (394 include,
               878 without an abstract)
-         → reviewer screening and full-text assessment in progress
+         → 200 after reviewer screening (reasons per record in
+                data/reharvest_2026-12/screening_review.csv)
+           → 182 full texts retrieved and assessed, 18 not retrievable
+             → 98 included, 84 excluded at full-text assessment
+                (data/fulltext_assessment_2026-12.csv)
+
+Combined corpus: 253 + 98 = 351 studies; 40 records not retrievable.
 ```
 
-The corpus files, PRISMA flow and all derived tables will be regenerated when
-full-text assessment of the newly identified records is complete; until then
-`final_corpus_updated.csv` holds the 253-study corpus of 11 November 2026.
-The R² extraction behind `protocol_classification.csv` was corrected at the
+`final_corpus_updated.csv`, `not_retrievable_updated.csv`,
+`protocol_classification.csv` and `protocol_summary.json` hold the combined
+351-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
+gives the stage counts and exclusion reasons. The R² extraction behind `protocol_classification.csv` was corrected at the
 same time: it now takes only the value a study states as its own result
 (abstract, then conclusions, then body), skips sentences that cite other
 work, and keeps negative values (see `src/analyze_validation_protocol.py`).
@@ -85,6 +91,7 @@ src/                            Core reproducible pipeline
   merge_ss.py                   Merge separately-harvested SS records, re-dedup + re-screen
   match_manual_pdfs.py          Match manually-downloaded PDFs to records by content (DOI/title)
   finalize_update.py            Merge new records into the corpus + combined PRISMA flow
+  finalize_reharvest.py         Merge the December re-harvest decisions into the corpus
   reharvest_full.py             Complete, resumable re-harvest of all five databases
                                 (full paging; reports hits vs. retrieved per query)
   analyze_validation_protocol.py  Classify papers by validation protocol + headline R^2
@@ -114,19 +121,22 @@ data/                           Supplementary data (tracked, for reproducibility
     title_screened_merged.csv   Title-screen verdicts (355 records)
     abstract_screened_merged.csv Abstract-screen verdicts
     PRISMA_search_results_update.xlsx  Full Excel workbook (update searches)
-  final_corpus_updated.csv      Combined 253-study corpus (11 November 2026)
-  not_retrievable_updated.csv   Combined 22 not-retrievable records
-  prisma_flow_update.txt        Per-search-arm stage counts
+  final_corpus_updated.csv      Combined 351-study corpus (21 December 2026)
+  not_retrievable_updated.csv   Combined 40 not-retrievable records
+  prisma_flow_update.txt        Per-search-arm stage counts (April/July searches)
+  prisma_flow_reharvest.txt     Stage counts of the December re-harvest + combined totals
   protocol_classification.csv   Per-paper validation-protocol assignment + headline R^2
   protocol_summary.json         Aggregates behind the manuscript's Table 2
   abstract_reconsider_2026-07.csv  Abstract-stage manual reconsideration audit trail
   fulltext_assessment_2026-07.csv  Full-text assessment of late-retrieved records
   fulltext_reassessment_2026-09.csv, -11.csv  Documented reviewer reassessments
+  fulltext_assessment_2026-12.csv  Full-text assessment of the re-harvest (182 records)
   reharvest_2026-12/            Complete re-harvest of 15 December 2026
     search_log.csv              20 queries, hits vs. records retrieved
     records_deduplicated.csv    16,877 unique records
     new_title_screened.csv      Title-screen verdicts for the 15,947 new records
     new_abstract_screened.csv   Abstract-screen verdicts (9,721 records)
+    screening_review.csv        Reviewer screening decisions (1,272 records)
 
 src/baselineTrainerValidator/   Baseline model (gitignored — proprietary data)
 workspace/                      PDFs, outputs, deliverables (gitignored)
@@ -173,7 +183,7 @@ Three steps in this SLR involved subjective human judgement:
 
 1. **Manual title-screen reconsideration (42 papers).** After the automated keyword title screen produced PASS=173, MAYBE=185, FAIL=235, the reviewer re-examined the 235 FAIL records and re-admitted 42 of them as in-scope (titles that the keyword rules could not classify reliably — typically very short titles or those that name a model architecture rather than the application domain). These 42 records appear with `title_screen=PASS` in `data/title_screened.csv` and are tagged `reconsider` in the Excel workbook so the original automated decision is preserved. Net effect: 173 + 42 + 185 MAYBE = 400 records forwarded to abstract screening. A different reviewer might re-admit a partially different set.
 
-2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (22, combined 2015–2026 corpus).
+2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (40, combined 2015–2026 corpus).
 
 3. **Thematic narrative synthesis.** The cluster-level narratives (T1–T6 discussions) in the manuscript were written by the primary reviewer after reading the full-text corpus. A different reviewer reading the same papers may emphasise different aspects or draw partially different conclusions. The structured data (`paper_extractions.json`, `feature_frequency.csv`) is deterministic; the interpretive narrative is inherently reviewer-dependent.
 

@@ -30,7 +30,8 @@ TEXTS = REPO / "workspace/outputs/paper_texts"
 extr = []
 for f in ["workspace/outputs/paper_extractions.json",
           "workspace/outputs/update_2026_final/extractions_2026_all.json",
-          "workspace/outputs/update_2026_final/extractions_recovered.json"]:
+          "workspace/outputs/update_2026_final/extractions_recovered.json",
+          "workspace/outputs/reharvest_2026-12/extractions_included.json"]:
     extr += json.load(open(REPO / f, encoding="utf-8"))["papers"]
 by_id = {p["dedup_id"]: p for p in extr}
 proto = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/protocol_classification.csv", encoding="utf-8"))}

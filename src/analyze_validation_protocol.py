@@ -38,7 +38,8 @@ TEXTS = REPO / "workspace" / "outputs" / "paper_texts"
 CORPUS = REPO / "workspace" / "outputs" / "update_2026_final" / "final_corpus_updated.csv"
 EXTR = [REPO / "workspace" / "outputs" / "paper_extractions.json",
         REPO / "workspace" / "outputs" / "update_2026_final" / "extractions_2026_all.json",
-        REPO / "workspace" / "outputs" / "update_2026_final" / "extractions_recovered.json"]
+        REPO / "workspace" / "outputs" / "update_2026_final" / "extractions_recovered.json",
+        REPO / "workspace" / "outputs" / "reharvest_2026-12" / "extractions_included.json"]
 OUT = REPO / "workspace" / "outputs" / "update_2026_final"
 
 # Signatures, checked most-rigorous first.
