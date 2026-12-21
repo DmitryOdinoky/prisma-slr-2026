@@ -53,9 +53,14 @@ def cite(did):
     return f"\\cite{{{keymap[did]}}}" if did in keymap else ""
 
 
+# Long first-author names abbreviated so the tables fit the text width.
+NAME = {"XREC-00041": "M. H. Hamzah bin Fansuri", "XREC-00005": "S. R. Chittamuru",
+        "XREC-14799": "P. R. Bellingmo"}
+
+
 def study(did):
     p = by_id[did]
-    first = esc((p.get("authors") or "").split(",")[0].strip()) or "Anon."
+    first = NAME.get(did) or esc((p.get("authors") or "").split(",")[0].strip()) or "Anon."
     return f"{first} ({p.get('year','')})~{cite(did)}"
 
 
@@ -74,42 +79,40 @@ def text_of(did):
     return f.read_text(encoding="utf-8", errors="ignore") if f.exists() else ""
 
 
-# ── RQ1: representative comparative studies ────────────────────────────────
-# Best-method values only where the manuscript itself asserts them.
-BEST = {"nguyen2023": "XGBoost", "handayani2023": "XGBoost", "lang2021": "gradient boosting",
-        "viga2025": "gradient boosting", "gonsalves2021": "MLP (temporal split)"}
+# ── RQ2: representative comparative studies ───────────────────────────────
+# Every field of this table was checked by a reviewer against the full text of
+# the study; nothing here is taken from the keyword extraction. The automatic
+# vessel/data fields list the first keyword hit in a paper and are wrong often
+# enough (e.g. a cruise-ship study labelled "container ship" because a cited
+# work is mentioned first) that they are not used for a table in the paper.
+# (bibkey, vessel, data, best method, R2 as reported, protocol)
+VERIFIED = [
+    ("nguyen2023", "container fleet", "noon reports", "XGBoost", "0.972", "random, repeated"),
+    ("handayani2023", "general cargo ship", "noon + sensors", "XGBoost", "0.950", "random"),
+    ("lang2021", "chemical tanker", "sensors", "XGBoost", "0.995", "random (80/20)"),
+    ("yuksel2026", "tugboat", "sensors", "K*", "0.954", "random $k$-fold"),
+    ("viga2025", "three vessels", "sensors (5 min)", "TabPFN", "0.859", "temporal"),
+    ("gonsalves2021", "cruise ship", "sensors", "MLP", "--", "both"),
+    ("habibzahmani2026", "bulk carrier", "sensors (1 min)", "gradient boosting", "$>$0.99 / lower", "both"),
+    ("chittamuru2026", "coast guard ship", "sensors (1 Hz)", "ridge regression", "0.99 / $-0.36$", "both"),
+    ("vorkapi2026", "LPG carrier", "sensors", "n/s", "0.788--0.982", "temporal"),
+]
 key2did = {v: k for k, v in keymap.items()}
-forced = [key2did[k] for k in BEST if k in key2did]
-comparative = [p["dedup_id"] for p in extr
-               if len(p.get("methods", [])) >= 5 and proto.get(p["dedup_id"], {}).get("r2")]
-pool = forced + [d for d in sorted(comparative, key=lambda d: -int(by_id[d].get("year") or 0))
-                 if d not in forced]
-def fmt_r2(v):
-    try:
-        return f"{float(v):.3f}"
-    except (TypeError, ValueError):
-        return "--"
-
-
 rows41 = []
-for d in pool[:14]:
-    k = keymap.get(d, "")
-    rows41.append(" & ".join([
-        study(d), vessel(d), source(d), esc(BEST.get(k, "n/s")),
-        fmt_r2(proto.get(d, {}).get("r2")),
-        PROTO_LBL.get(proto.get(d, {}).get("protocol", ""), "n/s")]) + r" \\")
+for k, ves, dat, best, r2, pr in VERIFIED:
+    rows41.append(" & ".join([study(key2did[k]), ves, dat, best, r2, pr]) + r" \\")
 
 t41 = r"""\begin{table*}[t]
 \centering
-\caption{Representative comparative studies (RQ1). Vessel type, data source and
-reported $R^2$ from the extraction data (Supplementary Table~S1), rounded to
-three decimal places; best method stated only where the study itself reports a
-winner (n/s: not stated here); blanks (--) where the extraction contains no
-value.}
-\label{tab:rq1}
+\caption{Representative comparative studies (RQ2). Vessel type, data source and
+$R^2$ as stated by each study for its own best model, verified against the
+full text. Where a study evaluates the same data under both protocols, $R^2$ is
+given as random / temporal (for Chittamuru et~al., the random-forest values).
+n/s: no single winner stated; --: $R^2$ not reported.}
+\label{tab:rq2methods}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llllcl@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llllll@{}}
 \toprule
 \textbf{Study} & \textbf{Vessel} & \textbf{Data} & \textbf{Best method} & \textbf{$R^2$} & \textbf{Protocol} \\
 \midrule
@@ -119,7 +122,7 @@ value.}
 \end{table*}
 """
 
-# ── RQ2/4.3: the 18 genuine physics-hybrid studies ─────────────────────────
+# ── RQ1: the genuine physics-hybrid studies ─────────────────────────
 core = json.load(open(REPO / "workspace/outputs/physics_core_set.json"))
 PAT_RES = re.compile(r"physics[- ]residual|residual (?:model|learning|correction)", re.I)
 PAT_FEAT = re.compile(r"physics[- ]as[- ]feature|as an? (?:additional |extra )?(?:input|feature)", re.I)
@@ -141,13 +144,13 @@ for d in sorted(core, key=lambda d: -int(by_id[d].get("year") or 0)):
 
 t43 = r"""\begin{table*}[t]
 \centering
-\caption{The 18 studies implementing genuine physics-hybrid architectures,
+\caption{The """ + str(len(core)) + r""" studies implementing genuine physics-hybrid architectures (RQ1),
 identified from the corpus by explicit hybrid-pattern terminology combined with
 a named physics baseline. Pattern, baseline and gain fields are regex evidence
 from each paper's full text; -- indicates no extractable value.}
-\label{tab:rq2hybrid}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
+\label{tab:rq1hybrid}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lllll@{}}
 \toprule
 \textbf{Study} & \textbf{Pattern} & \textbf{Physics baseline} & \textbf{ML component} & \textbf{Reported gain} \\
@@ -199,8 +202,12 @@ CAD = re.compile(r"(daily|weekly|monthly|every voyage|per voyage|each voyage|hou
 rows45 = []
 # Manual reviewer override: REC-478 (Hamdi 2022) is a spatiotemporal data-mining
 # survey whose regex hits are survey text, not an online-adaptation study.
-T4_EXCLUDE = {"REC-478"}
-t4 = [p["dedup_id"] for p in extr if p.get("cluster") == "T4" and p["dedup_id"] not in T4_EXCLUDE]
+# XREC-00750 (DAPNet) is a static attention network with no adaptation scheme;
+# XREC-07349 is an incremental-learning study that the keyword clustering put in T2.
+T4_EXCLUDE = {"REC-478", "XREC-00750"}
+T4_INCLUDE = {"XREC-07349"}
+t4 = [p["dedup_id"] for p in extr if (p.get("cluster") == "T4" or p["dedup_id"] in T4_INCLUDE)
+      and p["dedup_id"] not in T4_EXCLUDE]
 for d in sorted(t4, key=lambda d: -int(by_id[d].get("year") or 0)):
     t = text_of(d)
     fam = next((n for n, rx in FAM if re.search(rx, t, re.I)), "--")

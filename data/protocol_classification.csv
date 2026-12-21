@@ -36,7 +36,7 @@ REC-040,2022,random_kfold,,
 REC-041,2021,unclear,,
 REC-043,2023,unclear,,
 REC-045,2022,random_kfold,,
-REC-047,2025,unclear,,
+REC-047,2025,unclear,0.949,body
 REC-048,2025,random_kfold,,
 REC-050,2021,unclear,,
 REC-053,2021,temporal_holdout,,
@@ -73,7 +73,7 @@ REC-217,2023,random_kfold,0.9666,body
 REC-219,2022,random_kfold,,
 REC-220,2023,random_kfold,,
 REC-221,2024,random_kfold,0.49,conclusion
-REC-222,2023,random_kfold,0.879,body
+REC-222,2023,random_kfold,0.972,body
 REC-223,2024,unclear,,
 REC-224,2025,random_kfold,0.9545,body
 REC-225,2023,random_kfold,,
@@ -191,7 +191,7 @@ UREC-012,2026,random_kfold,,
 UREC-018,2026,temporal_holdout,0.991,body
 UREC-020,2026,temporal_holdout,,
 UREC-027,2026,temporal_holdout,0.982,abstract
-UREC-029,2026,temporal_holdout,0.9709,body
+UREC-029,2026,temporal_holdout,,
 UREC-031,2026,random_kfold,,
 UREC-033,2026,unclear,,
 UREC-035,2026,unclear,0.968,abstract

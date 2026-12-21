@@ -34,7 +34,7 @@ MAIN_BIB = REPO / "workspace" / "deliverables" / "SLR_final.bib"
 OUT_BIB = REPO / "workspace" / "deliverables" / "corpus_refs.bib"
 OUT_MAP = REPO / "workspace" / "outputs" / "corpus_bibkeys.json"
 CACHE = REPO / "workspace" / "outputs" / "crossref_cache.json"
-UA = {"User-Agent": "PRISMA-SLR/1.0 (mailto:dmitry.odinoky@gmail.com)"}
+UA = {"User-Agent": "PRISMA-SLR/1.0"}
 
 
 def crossref(doi, cache):

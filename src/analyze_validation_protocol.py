@@ -83,6 +83,10 @@ CITED = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]"
                    r"|\(\s*[A-Z][A-Za-z-]+(?: et al\.?| and [A-Z][a-z]+)?,? \d{4}\s*\)"
                    r"|\bet al\.")
 TRAINING = re.compile(r"\btrain(?:ing)?\b", re.I)
+TESTING = re.compile(r"\btest(?:ing|ed)?\b|\bvalidation\b", re.I)
+# Marks a sentence as the study's own statement even when it follows a citation.
+OWN = re.compile(r"\b(?:we|our|this (?:study|paper|work|article|research)|present (?:study|work)|"
+                 r"proposed|Table|Fig(?:ure|\.)?)\b")
 
 
 def classify(text):
@@ -120,7 +124,8 @@ def headline_r2(text):
       abstract    -> the best value stated in the abstract
       conclusion  -> otherwise the best value stated in the conclusions
       body        -> otherwise the best value in the body, ignoring sentences
-                     about training-set fit
+                     about training-set fit alone and sentences that continue
+                     a citation
     Values are accepted over [-5, 1]; negative R^2 is retained.
     """
     hits = []
@@ -139,7 +144,20 @@ def headline_r2(text):
             sent = text[s0 + 1: s1 if s1 >= 0 else len(text)]
             if CITED.search(sent):
                 continue
-            hits.append((m.start(), v, bool(TRAINING.search(sent))))
+            # A literature survey often cites in one sentence and gives the
+            # number in the next ("X et al. [13] used ... . The model achieved
+            # R2 of ..."): the value still belongs to the cited work.
+            p0 = max(text.rfind(". ", 0, max(s0, 0)), text.rfind("\n\n", 0, max(s0, 0)))
+            prev = text[p0 + 1: s0 + 1] if s0 > 0 else ""
+            if CITED.search(prev) and not OWN.search(sent):
+                continue
+            # Training-set fit is not a result: drop the value when the sentence
+            # is about training alone, or when "train..." directly governs this
+            # number ("train R2 = 0.993 and ... test R2 = 0.949").
+            lead = text[max(s0 + 1, m.start() - 70): m.start()]
+            governed = TRAINING.search(lead) and not TESTING.search(lead[TRAINING.search(lead).end():])
+            train_only = bool(governed) or (bool(TRAINING.search(sent)) and not TESTING.search(sent))
+            hits.append((m.start(), v, train_only))
     if not hits:
         return None, ""
     (a0, a1), concl = _sections(text)
