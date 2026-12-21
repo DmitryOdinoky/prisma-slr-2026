@@ -151,7 +151,7 @@ for d in sorted(hyb, key=lambda d: (-int(float(ver[d]["year"])), d)):
 
 
 def hyb_table(rows, caption, label):
-    return r"""\begin{table*}[p]
+    return r"""\begin{table*}[tp]
 \centering
 \caption{""" + caption + r"""}
 \label{""" + label + r"""}
