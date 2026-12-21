@@ -43,16 +43,16 @@ for 2015–2026:
               878 without an abstract)
          → 200 after reviewer screening (reasons per record in
                 data/reharvest_2026-12/screening_review.csv)
-           → 182 full texts retrieved and assessed, 18 not retrievable
-             → 98 included, 84 excluded at full-text assessment
+           → 187 full texts retrieved and assessed, 13 not retrievable
+             → 100 included, 87 excluded at full-text assessment
                 (data/fulltext_assessment_2026-12.csv)
 
-Combined corpus: 253 + 98 = 351 studies; 40 records not retrievable.
+Combined corpus: 253 + 100 = 353 studies; 35 records not retrievable.
 ```
 
 `final_corpus_updated.csv`, `not_retrievable_updated.csv`,
 `protocol_classification.csv` and `protocol_summary.json` hold the combined
-351-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
+353-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
 gives the stage counts and exclusion reasons. The R² extraction behind `protocol_classification.csv` was corrected at the
 same time: it now takes only the value a study states as its own result
 (abstract, then conclusions, then body), skips sentences that cite other
@@ -121,8 +121,8 @@ data/                           Supplementary data (tracked, for reproducibility
     title_screened_merged.csv   Title-screen verdicts (355 records)
     abstract_screened_merged.csv Abstract-screen verdicts
     PRISMA_search_results_update.xlsx  Full Excel workbook (update searches)
-  final_corpus_updated.csv      Combined 351-study corpus (21 December 2026)
-  not_retrievable_updated.csv   Combined 40 not-retrievable records
+  final_corpus_updated.csv      Combined 353-study corpus (21 December 2026)
+  not_retrievable_updated.csv   Combined 35 not-retrievable records
   prisma_flow_update.txt        Per-search-arm stage counts (April/July searches)
   prisma_flow_reharvest.txt     Stage counts of the December re-harvest + combined totals
   protocol_classification.csv   Per-paper validation-protocol assignment + headline R^2
@@ -130,7 +130,7 @@ data/                           Supplementary data (tracked, for reproducibility
   abstract_reconsider_2026-07.csv  Abstract-stage manual reconsideration audit trail
   fulltext_assessment_2026-07.csv  Full-text assessment of late-retrieved records
   fulltext_reassessment_2026-09.csv, -11.csv  Documented reviewer reassessments
-  fulltext_assessment_2026-12.csv  Full-text assessment of the re-harvest (182 records)
+  fulltext_assessment_2026-12.csv  Full-text assessment of the re-harvest (187 records)
   reharvest_2026-12/            Complete re-harvest of 15 December 2026
     search_log.csv              20 queries, hits vs. records retrieved
     records_deduplicated.csv    16,877 unique records

@@ -260,6 +260,7 @@ XREC-00041,2026,unclear,0.9991,body
 XREC-00071,2022,random_kfold,,
 XREC-00197,2026,temporal_holdout,,
 XREC-00258,2026,unclear,,
+XREC-00260,2026,temporal_holdout,0.9623,body
 XREC-00323,2026,random_kfold,0.81,body
 XREC-00378,2024,unclear,,
 XREC-00408,2023,unclear,0.947,body
@@ -285,6 +286,7 @@ XREC-00586,2026,random_kfold,0.99,conclusion
 XREC-00587,2022,random_kfold,,
 XREC-00590,2026,random_kfold,0.96,conclusion
 XREC-00605,2026,random_kfold,0.913,abstract
+XREC-00609,2026,random_kfold,,
 XREC-00613,2026,temporal_holdout,,
 XREC-00623,2024,random_kfold,,
 XREC-00628,2026,random_kfold,0.881,abstract

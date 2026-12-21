@@ -23,26 +23,27 @@ Excluded at reviewer screening                            1072
   no English full text                                      12
   duplicate preprint                                         2
 Reports sought for retrieval                               200
-Not retrievable                                             18
-Full texts assessed                                        182
-Excluded at full-text assessment                            84
+Not retrievable                                             13
+Full texts assessed                                        187
+Excluded at full-text assessment                            87
   No learned component: semi-empirical, descriptive or simulation study   16
+  Out of scope: prediction target is not fuel consumption, speed or prop  13
   Out of scope: other maritime topic (trajectory, manoeuvring, data impu  12
-  Out of scope: prediction target is not fuel consumption, speed or prop  12
   Out of scope: no ship data (stationary installation, test bench or sim  10
   Out of scope: energy-system design, sizing or control                    9
   Grey literature: thesis                                                  7
   Out of scope: routing, voyage or speed optimisation without an evaluat   5
   Not a full study: poster or extended abstract                            4
-  Out of scope: unsupervised operating-profile analysis without a predic   3
+  Out of scope: unsupervised operating-profile analysis without a predic   4
   No English full text                                                     3
   Not a primary study: book chapter (overview)                             2
   No quantitative accuracy metric reported                                 1
-Studies included from the re-harvest                        98
+  Out of scope: operational origin of the data not established (no vesse   1
+Studies included from the re-harvest                       100
 ------------------------------------------------------------------------------
 Corpus before the re-harvest (11 November 2026)            253
-COMBINED CORPUS                                            351
-Not retrievable, combined                                   40   (22 + 18)
+COMBINED CORPUS                                            353
+Not retrievable, combined                                   35   (22 + 13)
 
 Year distribution of combined corpus (re-harvest share in brackets):
   2015:   1  (+0)
@@ -55,4 +56,4 @@ Year distribution of combined corpus (re-harvest share in brackets):
   2023:  39  (+7)
   2024:  41  (+15)
   2025:  80  (+19)
-  2026:  91  (+37)
+  2026:  93  (+39)

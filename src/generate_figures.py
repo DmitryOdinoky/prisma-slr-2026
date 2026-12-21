@@ -71,8 +71,8 @@ fams = [
     ("Transformers", lambda m: "transformer" in m),
 ]
 counts = [(n, sum(1 for p in extr if f(p.get("methods", [])))) for n, f in fams]
-expected = {"Gradient boosting": 175, "MLP/ANN": 247, "Random forest": 173,
-            "SVM/SVR": 169, "LSTM": 146, "Transformers": 82}
+expected = {"Gradient boosting": 177, "MLP/ANN": 248, "Random forest": 174,
+            "SVM/SVR": 169, "LSTM": 147, "Transformers": 83}
 for n, c in counts:
     assert c == expected[n], f"{n}: computed {c} != manuscript {expected[n]}"
 counts.sort(key=lambda x: x[1])
