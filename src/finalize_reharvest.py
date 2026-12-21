@@ -61,7 +61,13 @@ def main():
 
     # ── corpus ──
     corpus = [r for r in read(DATA / "final_corpus_updated.csv") if not r["dedup_id"].startswith("XREC-")]
-    n_before = len(corpus)
+    # Full-corpus reassessment of December 2026: every study of the earlier
+    # corpus was re-read against the eligibility criteria; the records listed
+    # in fulltext_reassessment_2026-12.csv were excluded (reasons per record).
+    reassessed = {r["dedup_id"] for r in read(DATA / "fulltext_reassessment_2026-12.csv")}
+    n_before = len({r["dedup_id"] for r in corpus} | reassessed)
+    corpus = [r for r in corpus if r["dedup_id"] not in reassessed]
+    n_kept = len(corpus)
     fields = list(corpus[0])
     corpus += [cand[r["dedup_id"]] for r in included]
     assert len({r["dedup_id"] for r in corpus}) == len(corpus)
@@ -143,6 +149,8 @@ def main():
     a(f"Studies included from the re-harvest                   {len(included):>7}")
     a("-" * 78)
     a(f"Corpus before the re-harvest (11 November 2026)        {n_before:>7}")
+    a(f"  excluded at the full-corpus reassessment (Dec 2026)  {n_before - n_kept:>7}")
+    a(f"  retained                                             {n_kept:>7}")
     a(f"COMBINED CORPUS                                        {len(corpus):>7}")
     a(f"Not retrievable, combined                              {len(nr):>7}   ({nr_before} + {len(missing)})")
     a("")

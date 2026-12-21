@@ -44,19 +44,43 @@ for 2015–2026:
          → 200 after reviewer screening (reasons per record in
                 data/reharvest_2026-12/screening_review.csv)
            → 187 full texts retrieved and assessed, 13 not retrievable
-             → 100 included, 87 excluded at full-text assessment
+             → 71 included, 116 excluded at full-text assessment
                 (data/fulltext_assessment_2026-12.csv)
 
-Combined corpus: 253 + 100 = 353 studies; 35 records not retrievable.
+Full-corpus reassessment (December 2026): every full text re-read against
+each eligibility criterion
+  253 studies of the earlier rounds → 140 retained, 113 excluded
+                (data/fulltext_reassessment_2026-12.csv)
+
+Final corpus: 140 + 71 = 211 studies; 35 records not retrievable.
 ```
 
+The reassessment applied the eligibility criteria one by one to every full
+text. Excluded were studies with a prediction target other than fuel
+consumption, speed or propulsion power; models not trained on operational
+data of real ships (simulation, CFD, towing tank, test bench, registry or
+annual aggregate data, computed target values, datasets without an
+identifiable ship); studies without a supervised learned model or without
+an accuracy metric; and reviews, book chapters and repository copies
+without a peer-reviewed venue. Eight preprints remain and are flagged.
+During the same reading the study characteristics used in the synthesis
+were recorded per study with a supporting quotation
+(`data/study_characteristics_verified.csv`): publication type, vessels,
+validation protocol, reported test R², hybrid pattern, online adaptation,
+feature-engineering effects. The manuscript's protocol table, hybrid table
+and thematic tables are built from this file (`src/summarise_verified.py`,
+`src/generate_rq_tables.py`).
+
 `final_corpus_updated.csv`, `not_retrievable_updated.csv`,
-`protocol_classification.csv` and `protocol_summary.json` hold the combined
-353-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
+`protocol_classification.csv` and `protocol_summary.json` hold the final
+211-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
 gives the stage counts and exclusion reasons. The R² extraction behind `protocol_classification.csv` was corrected at the
 same time: it now takes only the value a study states as its own result
 (abstract, then conclusions, then body), skips sentences that cite other
 work, and keeps negative values (see `src/analyze_validation_protocol.py`).
+This keyword-based classification is kept as a screening aid only; the
+manuscript reports the values recorded by reading
+(`study_characteristics_verified.csv`).
 
 Per-search-arm stage counts are in `data/prisma_flow_update.txt`; the original
 17 April searches alone yielded 913 → 593 → 400 → 217 → 196 (+21 not
@@ -121,16 +145,20 @@ data/                           Supplementary data (tracked, for reproducibility
     title_screened_merged.csv   Title-screen verdicts (355 records)
     abstract_screened_merged.csv Abstract-screen verdicts
     PRISMA_search_results_update.xlsx  Full Excel workbook (update searches)
-  final_corpus_updated.csv      Combined 353-study corpus (21 December 2026)
+  final_corpus_updated.csv      Final 211-study corpus (21 December 2026)
   not_retrievable_updated.csv   Combined 35 not-retrievable records
   prisma_flow_update.txt        Per-search-arm stage counts (April/July searches)
   prisma_flow_reharvest.txt     Stage counts of the December re-harvest + combined totals
-  protocol_classification.csv   Per-paper validation-protocol assignment + headline R^2
-  protocol_summary.json         Aggregates behind the manuscript's Table 2
+  study_characteristics_verified.csv  Per-study characteristics recorded from the full text
+  verified_summary.json         Aggregates behind the manuscript's protocol table and counts
+  hybrid_table_fields.json      Short table entries for the physics-hybrid studies
+  protocol_classification.csv   Keyword-based protocol assignment + R^2 (screening aid)
+  protocol_summary.json         Aggregates of the keyword-based classification
   abstract_reconsider_2026-07.csv  Abstract-stage manual reconsideration audit trail
   fulltext_assessment_2026-07.csv  Full-text assessment of late-retrieved records
   fulltext_reassessment_2026-09.csv, -11.csv  Documented reviewer reassessments
   fulltext_assessment_2026-12.csv  Full-text assessment of the re-harvest (187 records)
+  fulltext_reassessment_2026-12.csv  Full-corpus reassessment: 113 earlier studies excluded, with reasons
   reharvest_2026-12/            Complete re-harvest of 15 December 2026
     search_log.csv              20 queries, hits vs. records retrieved
     records_deduplicated.csv    16,877 unique records

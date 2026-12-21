@@ -24,8 +24,13 @@ CAP = 7
 extr = []
 for f in ["workspace/outputs/paper_extractions.json",
           "workspace/outputs/update_2026_final/extractions_2026_all.json",
-          "workspace/outputs/update_2026_final/extractions_recovered.json"]:
+          "workspace/outputs/update_2026_final/extractions_recovered.json",
+          "workspace/outputs/reharvest_2026-12/extractions_included.json"]:
     extr += json.load(open(REPO / f, encoding="utf-8"))["papers"]
+# keep only studies of the final corpus (the extraction files also hold records
+# excluded at the full-corpus reassessment of December 2026)
+_ids = {r["dedup_id"] for r in csv.DictReader(open(REPO / "data/final_corpus_updated.csv", encoding="utf-8"))}
+extr = [p for p in extr if p["dedup_id"] in _ids]
 keymap = json.load(open(REPO / "workspace/outputs/corpus_bibkeys.json", encoding="utf-8"))
 proto = {r["dedup_id"]: r for r in csv.DictReader(open(REPO / "data/protocol_classification.csv", encoding="utf-8"))}
 year = {p["dedup_id"]: int(p.get("year") or 0) for p in extr}

@@ -62,6 +62,10 @@ for f in ["workspace/outputs/paper_extractions.json",
           "workspace/outputs/update_2026_final/extractions_recovered.json",
           "workspace/outputs/reharvest_2026-12/extractions_included.json"]:
     extr += json.load(open(REPO / f, encoding="utf-8"))["papers"]
+# keep only studies of the final corpus (the extraction files also hold records
+# excluded at the full-corpus reassessment of December 2026)
+_ids = {r["dedup_id"] for r in csv.DictReader(open(REPO / "data/final_corpus_updated.csv", encoding="utf-8"))}
+extr = [p for p in extr if p["dedup_id"] in _ids]
 fams = [
     ("MLP/ANN", lambda m: "mlp/ann" in m),
     ("Random forest", lambda m: "random forest" in m),
@@ -71,8 +75,8 @@ fams = [
     ("Transformers", lambda m: "transformer" in m),
 ]
 counts = [(n, sum(1 for p in extr if f(p.get("methods", [])))) for n, f in fams]
-expected = {"Gradient boosting": 177, "MLP/ANN": 248, "Random forest": 174,
-            "SVM/SVR": 169, "LSTM": 147, "Transformers": 83}
+expected = {"Gradient boosting": 136, "MLP/ANN": 169, "Random forest": 126,
+            "SVM/SVR": 119, "LSTM": 96, "Transformers": 56}
 for n, c in counts:
     assert c == expected[n], f"{n}: computed {c} != manuscript {expected[n]}"
 counts.sort(key=lambda x: x[1])

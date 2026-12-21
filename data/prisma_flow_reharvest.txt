@@ -25,7 +25,7 @@ Excluded at reviewer screening                            1072
 Reports sought for retrieval                               200
 Not retrievable                                             13
 Full texts assessed                                        187
-Excluded at full-text assessment                            87
+Excluded at full-text assessment                           116
   No learned component: semi-empirical, descriptive or simulation study   16
   Out of scope: prediction target is not fuel consumption, speed or prop  13
   Out of scope: other maritime topic (trajectory, manoeuvring, data impu  12
@@ -37,23 +37,54 @@ Excluded at full-text assessment                            87
   Out of scope: unsupervised operating-profile analysis without a predic   4
   No English full text                                                     3
   Not a primary study: book chapter (overview)                             2
+  Out of scope: model not trained on operational data of real ships (sim   1
+  No quantitative accuracy metric for the prediction on held-out data. A   1
   No quantitative accuracy metric reported                                 1
+  Publication type: not a peer-reviewed primary study (review, discussio   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  No quantitative accuracy metric for the prediction on held-out data. T   1
+  Publication type: not a peer-reviewed primary study (review, discussio   1
+  No quantitative accuracy metric for the prediction on held-out data. T   1
   Out of scope: operational origin of the data not established (no vesse   1
-Studies included from the re-harvest                       100
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: model not trained on operational data of real ships (sim   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Out of scope: prediction target is not fuel consumption, speed or prop   1
+  Publication type: not a peer-reviewed primary study (review, discussio   1
+  Publication type: not a peer-reviewed primary study (review, discussio   1
+  Duplicate of an included study (REC-239): repository copy of the same    1
+  Publication type: not a peer-reviewed primary study (review, discussio   1
+Studies included from the re-harvest                        71
 ------------------------------------------------------------------------------
 Corpus before the re-harvest (11 November 2026)            253
-COMBINED CORPUS                                            353
+  excluded at the full-corpus reassessment (Dec 2026)      113
+  retained                                                 140
+COMBINED CORPUS                                            211
 Not retrievable, combined                                   35   (22 + 13)
 
 Year distribution of combined corpus (re-harvest share in brackets):
   2015:   1  (+0)
-  2017:   6  (+0)
-  2018:   7  (+2)
-  2019:  12  (+2)
-  2020:  22  (+6)
-  2021:  28  (+5)
-  2022:  24  (+5)
-  2023:  39  (+7)
-  2024:  41  (+15)
-  2025:  80  (+19)
-  2026:  93  (+39)
+  2017:   2  (+0)
+  2018:   2  (+1)
+  2019:   7  (+1)
+  2020:  14  (+6)
+  2021:  13  (+1)
+  2022:  17  (+5)
+  2023:  22  (+3)
+  2024:  28  (+11)
+  2025:  54  (+14)
+  2026:  51  (+29)

@@ -1,0 +1,112 @@
+{
+ "n_corpus": 211,
+ "protocol": {
+  "random": {
+   "n": 69,
+   "share": 0.327,
+   "n_r2": 48,
+   "median": 0.982,
+   "q1": 0.947,
+   "q3": 0.994,
+   "ge_099": 15,
+   "lt_090": 4
+  },
+  "blocked": {
+   "n": 21,
+   "share": 0.1,
+   "n_r2": 12,
+   "median": 0.944,
+   "q1": 0.86,
+   "q3": 0.979,
+   "ge_099": 2,
+   "lt_090": 5
+  },
+  "temporal": {
+   "n": 33,
+   "share": 0.156,
+   "n_r2": 16,
+   "median": 0.94,
+   "q1": 0.926,
+   "q3": 0.968,
+   "ge_099": 2,
+   "lt_090": 3
+  },
+  "both": {
+   "n": 16,
+   "share": 0.076,
+   "n_r2": 7,
+   "median": 0.977,
+   "q1": 0.967,
+   "q3": 0.987,
+   "ge_099": 2,
+   "lt_090": 0
+  },
+  "other": {
+   "n": 5,
+   "share": 0.024,
+   "n_r2": 2,
+   "median": 0.97,
+   "q1": 0.965,
+   "q3": 0.975,
+   "ge_099": 0,
+   "lt_090": 0
+  },
+  "not stated": {
+   "n": 67,
+   "share": 0.318,
+   "n_r2": 49,
+   "median": 0.954,
+   "q1": 0.924,
+   "q3": 0.982,
+   "ge_099": 10,
+   "lt_090": 8
+  }
+ },
+ "mwu_random_gt_timeaware_p": 0.0055,
+ "timeaware": {
+  "n_r2": 28,
+  "median": 0.94,
+  "q1": 0.893,
+  "q3": 0.973,
+  "ge_099": 4,
+  "lt_090": 8
+ },
+ "both_pairs": [
+  [
+   "UREC-027",
+   0.984,
+   0.845
+  ],
+  [
+   "XREC-00005",
+   0.99,
+   -0.36
+  ],
+  [
+   "XREC-00260",
+   0.9623,
+   0.6369
+  ]
+ ],
+ "vessels": {
+  "stated": 197,
+  "single": 139,
+  "two_to_five": 33,
+  "more_than_five": 25,
+  "not_stated": 14
+ },
+ "multi_step": 7,
+ "hybrid": {
+  "constrained loss": 3,
+  "physics-as-feature": 11,
+  "physics-residual": 10,
+  "serial/parallel grey-box": 14
+ },
+ "online": 8,
+ "doc_type": {
+  "journal article": 155,
+  "preprint": 8,
+  "conference paper": 48
+ },
+ "fe_effect": 49
+}

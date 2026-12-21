@@ -1,0 +1,192 @@
+{
+ "REC-003": {
+  "baseline": "empirical resistance and fuel relations",
+  "ml": "KAN",
+  "gain": "--"
+ },
+ "REC-026": {
+  "baseline": "CFD-interpolated calm-water power, empirical wave power",
+  "ml": "MLP",
+  "gain": "$R^2$ 0.940 vs 0.928; MAPE 5.3\\% vs 6.1\\%"
+ },
+ "REC-027": {
+  "baseline": "CFD-interpolated calm-water power, empirical wave power",
+  "ml": "gated MLP",
+  "gain": "$R^2$ 0.949 vs 0.928; MAPE 5.1\\% vs 6.1\\%"
+ },
+ "REC-092": {
+  "baseline": "resistance model with fouling growth",
+  "ml": "deep extreme learning machine",
+  "gain": "MAPE 8.6\\% vs 10.2\\%"
+ },
+ "REC-220": {
+  "baseline": "resistance and propulsion model, wing thrust",
+  "ml": "random forest",
+  "gain": "RMSE $-41.7\\%$ vs the white-box model (no black-box comparison)"
+ },
+ "REC-221": {
+  "baseline": "STEAM2 power model, Kwon added resistance",
+  "ml": "GBRT",
+  "gain": "serial: MSE $-39\\%$ ($R^2$ 0.94 vs 0.87); residual variant worse than pure GBRT ($R^2$ 0.80)"
+ },
+ "REC-224": {
+  "baseline": "mechanistic fuel consumption model",
+  "ml": "BP networks, random forest",
+  "gain": "$R^2$ $+0.03$ vs best single sub-model"
+ },
+ "REC-225": {
+  "baseline": "first-principle propulsion and energy-system model",
+  "ml": "random forest",
+  "gain": "fuel-flow MAPE 4.9\\% vs 10.4\\% against the physics model (no black-box comparison)"
+ },
+ "REC-239": {
+  "baseline": "Holtrop--Mennen, wind resistance",
+  "ml": "ANN",
+  "gain": "--"
+ },
+ "REC-295": {
+  "baseline": "cubic propeller-law relation",
+  "ml": "polynomial, RF, XGBoost ensemble",
+  "gain": "online RMSE 15.3 vs 32.8 kg/h (XGBoost)"
+ },
+ "REC-296": {
+  "baseline": "resistance, wing thrust, propulsion and engine model",
+  "ml": "stacked ensemble of nine learners",
+  "gain": "extrapolation RMSE $-63.5\\%$ vs best black-box model"
+ },
+ "REC-359": {
+  "baseline": "calm-water speed--power relation (PINN)",
+  "ml": "XGBoost",
+  "gain": "speed error about $-30\\%$ vs black-box XGBoost"
+ },
+ "REC-361": {
+  "baseline": "fuel-consumption structure in sub-networks",
+  "ml": "neural network",
+  "gain": "none: slightly worse than the plain network"
+ },
+ "REC-369": {
+  "baseline": "propeller law",
+  "ml": "PINN",
+  "gain": "RMSE 414.5 vs 450.3 kW (plain DNN); XGBoost more accurate (225.1 kW)"
+ },
+ "REC-372": {
+  "baseline": "hydrodynamic propulsion model",
+  "ml": "regression of physical parameters",
+  "gain": "MSE $-13\\%$ vs ANN"
+ },
+ "REC-479": {
+  "baseline": "resistance, propulsion, wing-sail thrust model",
+  "ml": "CNN-LSTM",
+  "gain": "RMSE 0.0280 vs 0.0304 t/h"
+ },
+ "REC-484": {
+  "baseline": "resistance terms as Bayesian priors",
+  "ml": "Bayesian regression",
+  "gain": "MAPE 10.0\\% vs 10.1--10.5\\% (regression baselines)"
+ },
+ "REC-499": {
+  "baseline": "numerical model of the propulsion plant",
+  "ml": "regularised least squares",
+  "gain": "slight; mainly with small training sets"
+ },
+ "REC-501": {
+  "baseline": "force-balance speed model with sail thrust",
+  "ml": "Gaussian process regression",
+  "gain": "$R^2$ 0.975 vs 0.939"
+ },
+ "REC-509": {
+  "baseline": "model-test resistance, wind and wave resistance",
+  "ml": "DNN",
+  "gain": "RMSE $-65\\%$ vs the white-box model (no black-box comparison)"
+ },
+ "REC-511": {
+  "baseline": "VERDE physics-based fuel model",
+  "ml": "neural network",
+  "gain": "$R^2$ 0.863 vs 0.695"
+ },
+ "REC-541": {
+  "baseline": "friction and added-resistance model",
+  "ml": "neural network",
+  "gain": "unseen conditions: MAPE 3.4\\% vs 6.0\\%; seen conditions: black box better (3.0\\% vs 4.0\\%)"
+ },
+ "REC-558": {
+  "baseline": "ITTC-type resistance formulas",
+  "ml": "neural network",
+  "gain": "MAPE lower by 0.8--1.5 points on four vessels"
+ },
+ "UREC-003": {
+  "baseline": "energy-conservation fuel model, ITTC resistance, sail forces",
+  "ml": "extra trees",
+  "gain": "$R^2$ 0.974 vs 0.972; RMSE $-10.4\\%$ with 25\\% of the data"
+ },
+ "UREC-307": {
+  "baseline": "ISO 15016 (ITTC friction, STAWAVE-2)",
+  "ml": "CatBoost",
+  "gain": "--"
+ },
+ "UREC-017": {
+  "baseline": "sea-trial power curve (propeller law)",
+  "ml": "XGBoost, NN, PINN",
+  "gain": "none in test error (below 1\\% of maximum power)"
+ },
+ "REC-228": {
+  "baseline": "resistance and propulsion model (synthetic pre-training)",
+  "ml": "neural network, transfer learning",
+  "gain": "better with limited data (figures only)"
+ },
+ "UREC-106": {
+  "baseline": "resistance and propulsion model (synthetic pre-training)",
+  "ml": "neural network, LoRA fine-tuning",
+  "gain": "$R^2$ 0.63--0.70 vs 0.40--0.60"
+ },
+ "REC-102": {
+  "baseline": "Holtrop--Mennen, Blendermann wind load",
+  "ml": "MLP, polynomial regression",
+  "gain": "relative error 4.8\\% vs 8.5\\%"
+ },
+ "REC-319": {
+  "baseline": "resistance and propulsion model",
+  "ml": "CatBoost",
+  "gain": "RMSE 47.25 vs 47.39 L/h (negligible)"
+ },
+ "XREC-00041": {
+  "baseline": "polynomial speed prior in wind and wave height",
+  "ml": "PINN, XGBoost",
+  "gain": "--"
+ },
+ "XREC-00582": {
+  "baseline": "Kwon-type speed-loss model",
+  "ml": "tree ensembles",
+  "gain": "RMSE 0.50 vs 0.83 kn"
+ },
+ "XREC-00590": {
+  "baseline": "energy conservation, propeller law",
+  "ml": "attention network, transfer learning",
+  "gain": "$R^2$ 0.96 vs 0.89 (best baseline)"
+ },
+ "XREC-00838": {
+  "baseline": "ship--engine--propeller matching model",
+  "ml": "random forest",
+  "gain": "--"
+ },
+ "XREC-05561": {
+  "baseline": "bottom-up engineering fuel calculation",
+  "ml": "tree ensembles",
+  "gain": "--"
+ },
+ "XREC-05592": {
+  "baseline": "surge equilibrium, propeller open-water curves",
+  "ml": "least-squares regression",
+  "gain": "--"
+ },
+ "XREC-05706": {
+  "baseline": "ship energy-system simulation model",
+  "ml": "Gaussian process",
+  "gain": "--"
+ },
+ "XREC-14729": {
+  "baseline": "VERDE resistance--propulsion--engine model",
+  "ml": "neural network",
+  "gain": "hybrids better than standalone models (table values)"
+ }
+}
