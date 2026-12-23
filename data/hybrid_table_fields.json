@@ -173,5 +173,35 @@
   "baseline": "VERDE resistance--propulsion--engine model",
   "ml": "neural network",
   "gain": "hybrids better than standalone models (table values)"
+ },
+ "XREC-00017": {
+  "baseline": "monotonicity of fuel in speed, wind and wave variables",
+  "ml": "XGBoost",
+  "gain": "$R^2$ 0.943 vs 0.937 (time-block split); non-physical response segments removed"
+ },
+ "XREC-00447": {
+  "baseline": "shipyard calm-water power model",
+  "ml": "MLP",
+  "gain": "--"
+ },
+ "XREC-00678": {
+  "baseline": "resistance--power--fuel reference surface, cubic speed--draught response",
+  "ml": "wavelet PatchTST transformer",
+  "gain": "RMSE 0.065 vs 0.081; $R^2$ 0.875 vs 0.801 (full load)"
+ },
+ "XREC-00016": {
+  "baseline": "empirical resistance formulas",
+  "ml": "KAN",
+  "gain": "--"
+ },
+ "XREC-00569": {
+  "baseline": "power-balance model with parameters learned from data",
+  "ml": "LightGBM",
+  "gain": "MAE 0.0400 vs 0.0423 kg/s"
+ },
+ "REC-374": {
+  "baseline": "Holtrop--Mennen resistance with wind and wave additions",
+  "ml": "deep neural network with channel attention",
+  "gain": "$R^2$ 0.838 vs 0.789; RMSE $-9.7\\%$"
  }
 }

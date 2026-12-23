@@ -52,8 +52,40 @@ each eligibility criterion
   253 studies of the earlier rounds → 133 retained, 120 excluded
                 (data/fulltext_reassessment_2026-12.csv)
 
-Final corpus: 133 + 65 = 198 studies; 35 records not retrievable.
+Re-reading of automated exclusions (23 December 2026): the title and abstract
+screens match expressions as character strings, so "port" also matched
+"reports" and an abstract naming weather routing only as an application was
+excluded. Every automated exclusion not re-read before whose title names a
+vessel and a performance quantity was re-read by a reviewer
+  508 records re-read (25 April/July, 483 December; selection rule in
+      src/reread_exclusions.py, decisions in data/automated_exclusion_review.csv)
+    → 52 re-admitted, 48 full texts retrieved and assessed, 4 not retrievable
+      → 23 included, 25 excluded (data/fulltext_assessment_reread_2026-12.csv)
+
+Final corpus: 133 + 65 + 23 = 221 studies; 39 records not retrievable.
 ```
+
+### Whole review (all three searches)
+
+```
+22667 records identified (Semantic Scholar 709, OpenAlex 21280, arXiv 36,
+                          Scopus 513, IEEE Xplore 129)
+ → 16888 unique records screened (5779 duplicates within and between searches)
+     6504 excluded at title screening
+     8758 excluded at abstract screening
+     1072 excluded at reviewer screening
+     (title and abstract counts are net of the records re-admitted by reviewers)
+   → 554 reports sought for retrieval, 39 not retrieved
+     → 515 reports assessed in full text, 294 excluded
+       → 221 studies included
+```
+
+Every number above, and the split between the April/July searches and the
+December search, is recomputed from the record-level files by
+`python3 src/prisma_counts.py` (no API key and no full text needed). The
+script checks that each stage closes and writes `data/prisma_counts.json`
+and `data/fulltext_exclusions_all.csv` (the 294 reports excluded at full
+text, each with its reason and reason category).
 
 The reassessment applied the eligibility criteria one by one to every full
 text. Excluded were studies with a prediction target other than fuel
@@ -79,7 +111,7 @@ table and thematic tables are built from these files (`src/summarise_verified.py
 
 `final_corpus_updated.csv`, `not_retrievable_updated.csv`,
 `protocol_classification.csv` and `protocol_summary.json` hold the final
-198-study corpus (state of 21 December 2026); `prisma_flow_reharvest.txt`
+221-study corpus (state of 23 December 2026); `prisma_flow_reharvest.txt`
 gives the stage counts and exclusion reasons. The R² extraction behind `protocol_classification.csv` was corrected at the
 same time: it now takes only the value a study states as its own result
 (abstract, then conclusions, then body), skips sentences that cite other
@@ -125,7 +157,11 @@ src/                            Core reproducible pipeline
   reharvest_full.py             Complete, resumable re-harvest of all five databases
                                 (full paging; reports hits vs. retrieved per query)
   analyze_validation_protocol.py  Classify papers by validation protocol + headline R^2
-                                (evidence behind the manuscript's Table 2)
+                                (keyword-based screening aid)
+  prisma_counts.py              Recompute every PRISMA stage count from the files in data/
+                                (no API key needed) + flow diagram and stage table
+  reread_exclusions.py          Select the automated exclusions that were re-read by a reviewer
+                                (title names a vessel and a performance quantity)
 
 src/helpers/                    PDF retrieval aids
   find_links.py                 Find OA link candidates (Unpaywall / S2 / OpenAlex / arXiv)
@@ -151,10 +187,13 @@ data/                           Supplementary data (tracked, for reproducibility
     title_screened_merged.csv   Title-screen verdicts (355 records)
     abstract_screened_merged.csv Abstract-screen verdicts
     PRISMA_search_results_update.xlsx  Full Excel workbook (update searches)
-  final_corpus_updated.csv      Final 198-study corpus (21 December 2026)
-  not_retrievable_updated.csv   Combined 35 not-retrievable records
+  final_corpus_updated.csv      Final 221-study corpus (23 December 2026)
+  not_retrievable_updated.csv   Combined 39 not-retrievable records
   prisma_flow_update.txt        Per-search-arm stage counts (April/July searches)
   prisma_flow_reharvest.txt     Stage counts of the December re-harvest + combined totals
+  prisma_counts.json            All stage counts (April/July, December, whole review),
+                                written by src/prisma_counts.py
+  fulltext_exclusions_all.csv   The 294 reports excluded at full text: reason + category
   study_characteristics_verified.csv  Per-study characteristics recorded from the full text
   study_methods_sources_verified.csv  Per-study method families, data sources, sampling, target
   verified_summary.json         Aggregates behind the manuscript's protocol table and counts
@@ -166,6 +205,8 @@ data/                           Supplementary data (tracked, for reproducibility
   fulltext_reassessment_2026-09.csv, -11.csv  Documented reviewer reassessments
   fulltext_assessment_2026-12.csv  Full-text assessment of the re-harvest (187 records)
   fulltext_reassessment_2026-12.csv  Full-corpus reassessment: 120 earlier studies excluded, with reasons
+  automated_exclusion_review.csv   Re-reading of 508 automated exclusions: 52 re-admitted, with reasons
+  fulltext_assessment_reread_2026-12.csv  Full-text assessment of the re-admitted records (48)
   reharvest_2026-12/            Complete re-harvest of 15 December 2026
     search_log.csv              20 queries, hits vs. records retrieved
     records_deduplicated.csv    16,877 unique records
@@ -202,6 +243,15 @@ free key lifts both limits and is needed for cursor paging.
 
 ## Reproduction guide
 
+### What can be checked without any key
+
+```bash
+python3 src/prisma_counts.py
+```
+
+recomputes the PRISMA counts of the whole review from the record-level files
+in `data/` and stops with an error if a stage does not close.
+
 ### What is fully reproducible
 
 Running `src/run_pipeline.sh` with the same API keys and date will produce:
@@ -218,7 +268,7 @@ Three steps in this SLR involved subjective human judgement:
 
 1. **Manual title-screen reconsideration (42 papers).** After the automated keyword title screen produced PASS=173, MAYBE=185, FAIL=235, the reviewer re-examined the 235 FAIL records and re-admitted 42 of them as in-scope (titles that the keyword rules could not classify reliably — typically very short titles or those that name a model architecture rather than the application domain). These 42 records appear with `title_screen=PASS` in `data/title_screened.csv` and are tagged `reconsider` in the Excel workbook so the original automated decision is preserved. Net effect: 173 + 42 + 185 MAYBE = 400 records forwarded to abstract screening. A different reviewer might re-admit a partially different set.
 
-2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (40, combined 2015–2026 corpus).
+2. **PDF collection.** Full-text retrieval combined three sources: (i) a personal collection of relevant papers accumulated over two years of active research; (ii) open-access PDFs obtained programmatically via Unpaywall, OpenAlex, Semantic Scholar, and arXiv; and (iii) paywalled papers accessed through Riga Technical University's institutional library subscriptions. A researcher with different institutional access may obtain a partially different set. The papers that were not available through any of these channels are documented in `not_retrievable.csv` (21, original searches) and `not_retrievable_updated.csv` (35, combined 2015–2026 corpus).
 
 3. **Thematic narrative synthesis.** The cluster-level narratives (T1–T6 discussions) in the manuscript were written by the primary reviewer after reading the full-text corpus. A different reviewer reading the same papers may emphasise different aspects or draw partially different conclusions. The structured data (`paper_extractions.json`, `feature_frequency.csv`) is deterministic; the interpretive narrative is inherently reviewer-dependent.
 

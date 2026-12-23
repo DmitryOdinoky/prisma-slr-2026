@@ -25,7 +25,8 @@ extr = []
 for f in ["workspace/outputs/paper_extractions.json",
           "workspace/outputs/update_2026_final/extractions_2026_all.json",
           "workspace/outputs/update_2026_final/extractions_recovered.json",
-          "workspace/outputs/reharvest_2026-12/extractions_included.json"]:
+          "workspace/outputs/reharvest_2026-12/extractions_included.json",
+          "workspace/outputs/audit_2026-12/extractions_included.json"]:
     extr += json.load(open(REPO / f, encoding="utf-8"))["papers"]
 # keep only studies of the final corpus (the extraction files also hold records
 # excluded at the full-corpus reassessment of December 2026)

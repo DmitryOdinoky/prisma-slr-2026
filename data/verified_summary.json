@@ -1,19 +1,19 @@
 {
- "n_corpus": 198,
+ "n_corpus": 221,
  "protocol": {
   "random": {
-   "n": 67,
-   "share": 0.338,
-   "n_r2": 48,
+   "n": 73,
+   "share": 0.33,
+   "n_r2": 54,
    "median": 0.982,
-   "q1": 0.947,
-   "q3": 0.994,
-   "ge_099": 15,
-   "lt_090": 4
+   "q1": 0.942,
+   "q3": 0.993,
+   "ge_099": 18,
+   "lt_090": 5
   },
   "blocked": {
-   "n": 19,
-   "share": 0.096,
+   "n": 21,
+   "share": 0.095,
    "n_r2": 12,
    "median": 0.944,
    "q1": 0.86,
@@ -22,28 +22,28 @@
    "lt_090": 5
   },
   "temporal": {
-   "n": 30,
-   "share": 0.152,
-   "n_r2": 15,
-   "median": 0.94,
-   "q1": 0.932,
-   "q3": 0.969,
-   "ge_099": 2,
-   "lt_090": 2
+   "n": 40,
+   "share": 0.181,
+   "n_r2": 22,
+   "median": 0.941,
+   "q1": 0.917,
+   "q3": 0.97,
+   "ge_099": 3,
+   "lt_090": 5
   },
   "both": {
-   "n": 15,
-   "share": 0.076,
-   "n_r2": 6,
-   "median": 0.974,
-   "q1": 0.965,
-   "q3": 0.982,
+   "n": 16,
+   "share": 0.072,
+   "n_r2": 7,
+   "median": 0.975,
+   "q1": 0.967,
+   "q3": 0.98,
    "ge_099": 1,
    "lt_090": 0
   },
   "other": {
-   "n": 3,
-   "share": 0.015,
+   "n": 4,
+   "share": 0.018,
    "n_r2": 2,
    "median": 0.97,
    "q1": 0.965,
@@ -52,24 +52,24 @@
    "lt_090": 0
   },
   "not stated": {
-   "n": 64,
-   "share": 0.323,
-   "n_r2": 47,
-   "median": 0.954,
-   "q1": 0.926,
-   "q3": 0.984,
-   "ge_099": 10,
+   "n": 67,
+   "share": 0.303,
+   "n_r2": 49,
+   "median": 0.963,
+   "q1": 0.928,
+   "q3": 0.985,
+   "ge_099": 11,
    "lt_090": 8
   }
  },
- "mwu_random_gt_timeaware_p": 0.0096,
+ "mwu_random_gt_timeaware_p": 0.0024,
  "timeaware": {
-  "n_r2": 27,
-  "median": 0.94,
-  "q1": 0.905,
-  "q3": 0.975,
-  "ge_099": 4,
-  "lt_090": 7
+  "n_r2": 34,
+  "median": 0.941,
+  "q1": 0.884,
+  "q3": 0.976,
+  "ge_099": 5,
+  "lt_090": 10
  },
  "both_pairs": [
   [
@@ -81,99 +81,104 @@
    "XREC-00260",
    0.9623,
    0.6369
+  ],
+  [
+   "XREC-00017",
+   0.975,
+   0.943
   ]
  ],
  "vessels": {
-  "stated": 186,
-  "single": 132,
-  "two_to_five": 31,
-  "more_than_five": 23,
+  "stated": 209,
+  "single": 146,
+  "two_to_five": 35,
+  "more_than_five": 28,
   "not_stated": 12
  },
- "multi_step": 7,
+ "multi_step": 8,
  "hybrid": {
-  "constrained loss": 3,
+  "constrained loss": 7,
   "physics-as-feature": 11,
-  "physics-residual": 8,
+  "physics-residual": 10,
   "serial/parallel grey-box": 13
  },
  "online": 8,
  "doc_type": {
-  "journal article": 151,
-  "conference paper": 47
+  "journal article": 169,
+  "conference paper": 52
  },
- "fe_effect": 49,
+ "fe_effect": 56,
  "methods": {
   "MLP/ANN": {
-   "evaluated": 115,
-   "proposed": 50
+   "evaluated": 130,
+   "proposed": 56
   },
   "gradient boosting": {
-   "evaluated": 94,
-   "proposed": 44
+   "evaluated": 106,
+   "proposed": 49
   },
   "random forest": {
-   "evaluated": 86,
-   "proposed": 33
+   "evaluated": 97,
+   "proposed": 36
   },
   "linear regression": {
-   "evaluated": 80,
-   "proposed": 12
+   "evaluated": 91,
+   "proposed": 13
   },
   "SVM": {
-   "evaluated": 58,
-   "proposed": 5
+   "evaluated": 67,
+   "proposed": 6
   },
   "recurrent network": {
-   "evaluated": 43,
-   "proposed": 23
+   "evaluated": 46,
+   "proposed": 24
   },
   "decision tree": {
-   "evaluated": 35,
+   "evaluated": 40,
    "proposed": 0
   },
   "other": {
-   "evaluated": 31,
-   "proposed": 12
+   "evaluated": 38,
+   "proposed": 14
   },
   "kNN": {
-   "evaluated": 18,
+   "evaluated": 20,
    "proposed": 1
   },
   "transformer": {
-   "evaluated": 14,
-   "proposed": 9
+   "evaluated": 16,
+   "proposed": 10
   },
   "stacking/ensemble": {
    "evaluated": 13,
    "proposed": 12
   },
+  "CNN/TCN": {
+   "evaluated": 10,
+   "proposed": 4
+  },
   "Gaussian process": {
-   "evaluated": 8,
+   "evaluated": 9,
    "proposed": 7
   },
-  "CNN/TCN": {
-   "evaluated": 7,
-   "proposed": 2
-  },
   "KAN": {
-   "evaluated": 2,
-   "proposed": 2
+   "evaluated": 3,
+   "proposed": 3
   }
  },
  "sources": {
-  "onboard sensors": 154,
-  "external metocean": 85,
-  "noon reports": 58,
-  "AIS": 31,
-  "other": 13,
+  "onboard sensors": 170,
+  "external metocean": 98,
+  "noon reports": 65,
+  "AIS": 37,
+  "other": 14,
   "sea trial": 1
  },
  "targets": {
-  "fuel consumption": 148,
-  "power": 47,
-  "emissions": 4,
-  "speed": 23,
-  "other": 4
+  "fuel consumption": 164,
+  "power": 51,
+  "emissions": 8,
+  "speed": 29,
+  "other": 8
  }
 }

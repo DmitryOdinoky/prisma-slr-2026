@@ -34,3 +34,7 @@ XREC-03674,Efficient optimization of DF engine emissions and fuel consumption vi
 XREC-05738,Validation of the Improved SNNM Method for the Added Resistance of a Ship Advancing in Waves,2026,10.5957/some-2026-54,OpenAlex,INCLUDE,not-retrievable (paywalled or no PDF located)
 XREC-07662,Multiple Model Adaptive Estimation Coupled With Nonlinear Function Approximation and Gaussian Mixture Models for Predicting Fuel Consumption in Marine Engines,2023,10.1115/omae2023-103249,OpenAlex,INCLUDE,not-retrievable (paywalled or no PDF located)
 XREC-14802,On the use of predictive methods for ship fuel consumption analysis from massive on-board operational data,2017,,OpenAlex,INCLUDE,not-retrievable (paywalled or no PDF located)
+XREC-00015,Machine Learning-Based Estimation of Fuel Consumption and Route Optimization for Marine Vessels,2026,10.5750/ijme.v168ia4(s).1874,Semantic Scholar,READMIT,not-retrievable (paywalled or no PDF located)
+XREC-00048,A Physics-Informed Surrogate Model for Incremental Ship Fuel Consumption Estimation,2026,10.5957/some-2026-47,Semantic Scholar,READMIT,not-retrievable (paywalled or no PDF located)
+XREC-00438,A Forecasting Framework of Ship Fuel Consumption using Temporal Patterns in Sensor Data,2025,10.7232/jkiie.2025.51.5.425,OpenAlex,READMIT,not-retrievable (paywalled or no PDF located)
+XREC-00676,Data fusion and machine learning for ship fuel efficiency analysis: a small but essential step towards green shipping through data analytics,2022,10.68436/r20210205,OpenAlex,READMIT,not-retrievable (paywalled or no PDF located)
